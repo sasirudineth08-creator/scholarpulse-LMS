@@ -3,54 +3,142 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ScholarPulse LMS — AI Study & Exam Studio</title>
+  <title>ScholarPulse Ultra LMS — AI Study, Profile &amp; Focus Studio</title>
   <!-- Custom Graduation Cap & Crest Favicon -->
   <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 14L8 25l24 11 20-9.17V40h4V25L32 14zm0 26.5L16 33.2V42c0 4.42 7.16 8 16 8s16-3.58 16-8v-8.8l-16 7.3z' fill='%23ffffff'/%3E%3C/svg%3E" />
   <!-- PDF.js for client-side PDF text extraction -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
-      --bg-void: #070a12;
-      --bg-surface: #0e1424;
-      --bg-elevated: #141c31;
-      --bg-card: #111827;
+      --bg-void: #050811;
+      --bg-surface: #0c1222;
+      --bg-elevated: #131c33;
+      --bg-card: #0f172a;
       --border: rgba(148, 163, 184, 0.14);
-      --border-focus: #6366f1;
-      --text-main: #f1f5f9;
+      --border-glow: rgba(99, 102, 241, 0.45);
+      --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --text-dim: #64748b;
       --accent: #6366f1;
       --accent-2: #06b6d4;
+      --accent-3: #a855f7;
       --success: #10b981;
       --warning: #f59e0b;
       --danger: #ef4444;
-      --radius: 14px;
-      --sidebar-w: 270px;
+      --radius: 16px;
+      --sidebar-w: 280px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: var(--bg-void);
+      font-family: 'Inter', 'Noto Sans Sinhala', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(99, 102, 241, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 85%, rgba(6, 182, 212, 0.1), transparent 38%),
+        var(--bg-void);
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
-    /* Scrollbars */
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: var(--bg-void); }
-    ::-webkit-scrollbar-thumb { background: #26314d; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: #263354; border-radius: 99px; }
 
-    /* ================= GOOGLE-STYLE BLANK REGISTRATION & PHONE OTP GATE ================= */
+    /* ================= INTERACTIVE CLICK RIPPLE & PARTICLE SPARKS ================= */
+    .click-ripple {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%, -50%) scale(0);
+      border: 2px solid var(--accent-2);
+      box-shadow: 0 0 18px rgba(6, 182, 212, 0.7), inset 0 0 10px rgba(168, 85, 247, 0.45);
+      animation: rippleWave 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes rippleWave {
+      0% { width: 8px; height: 8px; opacity: 0.95; transform: translate(-50%, -50%) scale(0.4); }
+      100% { width: 92px; height: 92px; opacity: 0; transform: translate(-50%, -50%) scale(1.25); }
+    }
+
+    .click-spark {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99999;
+      animation: sparkFly 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes sparkFly {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2); }
+    }
+
+    /* ================= BUTTONS & INPUTS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #4f46e5);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.34);
+    }
+    .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-cyber {
+      background: linear-gradient(135deg, #06b6d4, #6366f1);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(6, 182, 212, 0.28);
+    }
+    .btn-secondary {
+      background: rgba(30, 41, 59, 0.72);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background: rgba(51, 65, 85, 0.85); border-color: rgba(148, 163, 184, 0.3); }
+    .btn-success { background: var(--success); color: #042f1a; font-weight: 700; }
+    .btn-danger { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border-color: rgba(239, 68, 68, 0.32); }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+    .w-full { width: 100%; }
+
+    .g-input, .g-select, .g-textarea {
+      width: 100%;
+      background: rgba(8, 13, 26, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px;
+      padding: 11px 13px;
+      color: var(--text-main);
+      font-size: 13.5px;
+      outline: none;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .g-input:focus, .g-select:focus, .g-textarea:focus {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.18);
+    }
+
+    /* ================= 1. GOOGLE-STYLE BLANK REGISTRATION & PHONE OTP GATE ================= */
     #auth-gate {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.14), transparent 45%),
-                  radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.12), transparent 45%),
-                  #060911;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.18), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.15), transparent 45%),
+        #04070f;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -61,19 +149,21 @@
 
     .google-auth-card {
       width: 100%;
-      max-width: 460px;
-      background: #0f1626;
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 22px;
-      padding: 36px 34px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+      max-width: 470px;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 24px;
+      padding: 34px 32px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.78);
     }
-    .g-logo-row {
+    .g-top-bar {
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
       margin-bottom: 18px;
     }
+    .g-logo-row { display: flex; align-items: center; gap: 10px; }
     .g-crest {
       width: 38px;
       height: 38px;
@@ -84,88 +174,24 @@
       font-weight: 800;
       font-size: 18px;
       color: #fff;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
     }
-    .google-auth-card h1 {
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-    .google-auth-card p.sub {
-      color: var(--text-muted);
-      font-size: 14px;
-      margin-bottom: 24px;
-    }
-
-    .g-field {
-      position: relative;
-      margin-bottom: 16px;
-    }
+    .g-field { margin-bottom: 14px; }
     .g-field label {
       display: block;
       font-size: 12px;
       font-weight: 600;
       color: var(--text-muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
-    .g-input, .g-select, .g-textarea {
-      width: 100%;
-      background: #080d18;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 10px;
-      padding: 12px 14px;
-      color: var(--text-main);
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .g-input:focus, .g-select:focus, .g-textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
-    }
-
-    .phone-row {
-      display: grid;
-      grid-template-columns: 105px 1fr;
-      gap: 10px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #4f46e5);
-      color: #fff;
-      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
-    }
-    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .btn-secondary {
-      background: #172036;
-      color: var(--text-main);
-      border-color: var(--border);
-    }
-    .btn-secondary:hover { background: #1e2945; }
-    .btn-success { background: var(--success); color: #052e16; }
-    .btn-danger { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border-color: rgba(239, 68, 68, 0.3); }
-    .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 8px; }
-    .w-full { width: 100%; }
+    .phone-row { display: grid; grid-template-columns: 110px 1fr; gap: 10px; }
 
     .sms-sim-box {
       background: rgba(6, 182, 212, 0.1);
-      border: 1px dashed rgba(6, 182, 212, 0.45);
+      border: 1px dashed rgba(6, 182, 212, 0.5);
       border-radius: 12px;
       padding: 12px 14px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       font-size: 13px;
       color: #cffafe;
     }
@@ -180,28 +206,26 @@
       height: 48px;
       text-align: center;
       font-size: 20px;
-      font-weight: 700;
-      background: #080d18;
-      border: 1px solid rgba(148, 163, 184, 0.28);
+      font-weight: 800;
+      background: #070b16;
+      border: 1px solid rgba(148, 163, 184, 0.3);
       border-radius: 10px;
       color: #fff;
     }
-    .otp-digit:focus { border-color: var(--accent-2); outline: none; }
+    .otp-digit:focus { border-color: var(--accent-2); outline: none; box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2); }
 
-    /* ================= MAIN LMS SHELL & COLLAPSIBLE SIDEBAR ================= */
-    #app-shell {
-      display: flex;
-      min-height: 100vh;
-    }
+    /* ================= 2. MAIN LMS SHELL & COLLAPSIBLE SIDEBAR ================= */
+    #app-shell { display: flex; min-height: 100vh; }
     #app-shell.hidden { display: none; }
 
     aside#sidebar {
       width: var(--sidebar-w);
-      background: var(--bg-surface);
+      background: rgba(12, 18, 34, 0.94);
+      backdrop-filter: blur(14px);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      padding: 18px 14px;
+      padding: 16px 14px;
       transition: width 0.25s ease, padding 0.25s ease, opacity 0.2s ease;
       flex-shrink: 0;
       position: sticky;
@@ -221,16 +245,23 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 4px 6px 16px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    .brand-title {
+    .brand-title { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
+
+    /* SIDE PANEL LANGUAGE & QUICK CONTROLS */
+    .side-lang-box {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 16px;
+      justify-content: space-between;
+      background: rgba(8, 13, 26, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      font-size: 12px;
     }
 
     .nav-list { display: flex; flex-direction: column; gap: 5px; flex: 1; }
@@ -239,47 +270,47 @@
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      padding: 11px 13px;
+      padding: 10px 12px;
       border-radius: 11px;
       background: transparent;
       border: 1px solid transparent;
       color: var(--text-muted);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       text-align: left;
       transition: all 0.16s;
     }
-    .nav-btn:hover { background: rgba(255, 255, 255, 0.04); color: var(--text-main); }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.05); color: var(--text-main); }
     .nav-btn.active {
-      background: rgba(99, 102, 241, 0.15);
-      border-color: rgba(99, 102, 241, 0.35);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(6, 182, 212, 0.14));
+      border-color: rgba(99, 102, 241, 0.42);
       color: #fff;
     }
     .badge {
       font-size: 11px;
       padding: 2px 8px;
       border-radius: 99px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.09);
       color: var(--text-main);
     }
 
     .student-pill {
-      margin-top: 14px;
+      margin-top: 12px;
       padding: 12px;
-      background: #0a0f1c;
+      background: rgba(8, 13, 26, 0.9);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 13px;
       font-size: 12.5px;
     }
 
-    /* MAIN CONTENT AREA */
+    /* MAIN WORKSPACE */
     main#workspace {
       flex: 1;
       min-width: 0;
       display: flex;
       flex-direction: column;
-      padding: 20px 26px 40px;
+      padding: 18px 24px 44px;
     }
 
     .topbar {
@@ -287,17 +318,52 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding-bottom: 18px;
+      gap: 12px;
+      padding-bottom: 16px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
-    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .topbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    /* STUDY FOCUS & AURA PHONK MUSIC BAR */
+    .music-studio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 27, 75, 0.72));
+      border: 1px solid rgba(168, 85, 247, 0.32);
+      border-radius: 15px;
+      padding: 11px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 18px;
+      width: 24px;
+    }
+    .eq-bars span {
+      width: 4px;
+      height: 5px;
+      background: var(--accent-2);
+      border-radius: 2px;
+      transition: height 0.15s;
+    }
+    .eq-bars.playing span:nth-child(1) { animation: eqBounce 0.45s infinite alternate; }
+    .eq-bars.playing span:nth-child(2) { animation: eqBounce 0.32s infinite alternate 0.1s; background: var(--accent-3); }
+    .eq-bars.playing span:nth-child(3) { animation: eqBounce 0.52s infinite alternate 0.2s; }
+    .eq-bars.playing span:nth-child(4) { animation: eqBounce 0.38s infinite alternate 0.15s; background: var(--accent); }
+    @keyframes eqBounce { from { height: 4px; } to { height: 18px; } }
+
     .progress-widget {
       min-width: 240px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      padding: 10px 14px;
+      padding: 9px 14px;
       border-radius: 12px;
     }
     .progress-track {
@@ -305,25 +371,26 @@
       background: #1e293b;
       border-radius: 99px;
       overflow: hidden;
-      margin-top: 6px;
+      margin-top: 5px;
     }
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
       transition: width 0.4s ease;
     }
 
-    /* SECTIONS & CARDS */
+    /* TABS & CARDS */
     .tab-view { display: none; }
-    .tab-view.active { display: block; animation: fadeIn 0.2s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .tab-view.active { display: block; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
 
     .card {
-      background: var(--bg-surface);
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px;
@@ -344,14 +411,72 @@
       gap: 8px;
       margin-bottom: 20px;
       padding: 14px;
-      background: rgba(99, 102, 241, 0.06);
-      border: 1px solid rgba(99, 102, 241, 0.22);
+      background: rgba(99, 102, 241, 0.07);
+      border: 1px solid rgba(99, 102, 241, 0.24);
       border-radius: var(--radius);
     }
     #active-modules-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
       gap: 16px;
+    }
+
+    /* STUDENT PROFILE & SUBJECT MARKS */
+    .profile-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 22px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.18), rgba(6, 182, 212, 0.12));
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      margin-bottom: 18px;
+    }
+    .avatar-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-3));
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .verified-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .subject-mark-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      background: rgba(8, 13, 26, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .grade-pill {
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-weight: 800;
+      font-size: 13px;
+      background: rgba(6, 182, 212, 0.18);
+      color: #67e8f9;
+      border: 1px solid rgba(6, 182, 212, 0.4);
     }
 
     /* PDF NOTES & AI TUTOR */
@@ -361,7 +486,7 @@
       justify-content: space-between;
       gap: 10px;
       padding: 10px 12px;
-      background: #0a0f1d;
+      background: #080d1a;
       border: 1px solid var(--border);
       border-radius: 10px;
       margin-bottom: 8px;
@@ -369,7 +494,7 @@
     .chat-box {
       height: 340px;
       overflow-y: auto;
-      background: #080c17;
+      background: #070b15;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
@@ -385,45 +510,30 @@
       font-size: 13.5px;
       white-space: pre-wrap;
     }
-    .msg.user {
-      align-self: flex-end;
-      background: var(--accent);
-      color: #fff;
-    }
-    .msg.ai {
-      align-self: flex-start;
-      background: #161f35;
-      border: 1px solid var(--border);
-      color: var(--text-main);
-    }
+    .msg.user { align-self: flex-end; background: var(--accent); color: #fff; }
+    .msg.ai { align-self: flex-start; background: #161f35; border: 1px solid var(--border); color: var(--text-main); }
 
-    /* YOUTUBE HUB (20-30+ VIDEOS) */
+    /* YOUTUBE HUB */
     .yt-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
       gap: 14px;
       margin-top: 16px;
     }
     .yt-card {
-      background: #0b101e;
+      background: #090e1c;
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
-    .yt-thumb {
-      width: 100%;
-      aspect-ratio: 16/9;
-      object-fit: cover;
-      background: #141c31;
-      cursor: pointer;
-    }
+    .yt-thumb { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #141c31; cursor: pointer; }
     .yt-body { padding: 12px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
 
-    /* ONLINE EXAM GENERATOR */
+    /* ONLINE EXAM */
     .exam-q-card {
-      background: #0b101e;
+      background: #090e1c;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 16px;
@@ -440,9 +550,9 @@
       cursor: pointer;
       font-size: 13.5px;
     }
-    .opt-label:hover { background: rgba(99, 102, 241, 0.08); }
-    .opt-label.correct { border-color: var(--success); background: rgba(16, 185, 129, 0.14); }
-    .opt-label.wrong { border-color: var(--danger); background: rgba(239, 68, 68, 0.14); }
+    .opt-label:hover { background: rgba(99, 102, 241, 0.1); }
+    .opt-label.correct { border-color: var(--success); background: rgba(16, 185, 129, 0.16); }
+    .opt-label.wrong { border-color: var(--danger); background: rgba(239, 68, 68, 0.16); }
 
     /* DISCREET BOTTOM FUTURE HTML UPDATE LOADER */
     footer#system-patch-dock {
@@ -459,14 +569,14 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      opacity: 0.55;
+      opacity: 0.5;
       transition: opacity 0.2s;
     }
     details.patch-drawer summary:hover { opacity: 1; color: var(--text-muted); }
     .patch-panel {
       margin-top: 12px;
       padding: 14px;
-      background: #090d18;
+      background: #080c17;
       border: 1px solid var(--border);
       border-radius: 12px;
       display: flex;
@@ -474,46 +584,49 @@
       align-items: center;
       gap: 12px;
     }
-
-    /* DYNAMIC INJECTED UPDATE ZONE */
     #injected-html-updates { margin-top: 18px; }
   </style>
 </head>
 <body>
 
-  <!-- ================= 1. GOOGLE-STYLE BLANK REGISTRATION & PHONE VERIFICATION ================= -->
+  <!-- ================= 1. GOOGLE-STYLE BLANK REGISTRATION & PHONE OTP VERIFICATION ================= -->
   <div id="auth-gate">
     <div class="google-auth-card">
-      <div class="g-logo-row">
-        <div class="g-crest">S</div>
-        <div>
-          <div style="font-weight:700; font-size:15px;">ScholarPulse Workspace</div>
-          <div style="font-size:11.5px; color:var(--text-muted);">Student Account & Phone Verification</div>
+      <div class="g-top-bar">
+        <div class="g-logo-row">
+          <div class="g-crest">S</div>
+          <div>
+            <div style="font-weight:800; font-size:15px;">ScholarPulse Ultra</div>
+            <div style="font-size:11.5px; color:var(--text-muted);" data-i18n="authSub">Student Account &amp; Phone OTP</div>
+          </div>
         </div>
+        <button class="btn btn-secondary btn-sm" onclick="toggleLanguage()">🌐 <span class="lang-label">සිංහල</span></button>
       </div>
 
-      <!-- STEP 1: BLANK STUDENT DETAILS FORM -->
+      <!-- STEP 1: BLANK STUDENT REGISTRATION FORM -->
       <div id="auth-step-1">
-        <h1>Create your Student Account</h1>
-        <p class="sub">Enter your own details below to register and verify your mobile number.</p>
+        <h1 style="font-size:23px; font-weight:800; margin-bottom:5px;" data-i18n="regTitle">Create Student Account</h1>
+        <p style="color:var(--text-muted); font-size:13.5px; margin-bottom:20px;" data-i18n="regDesc">
+          Enter your own details below to register and verify your mobile number.
+        </p>
 
         <div class="g-field">
-          <label for="reg-name">Student Full Name</label>
+          <label for="reg-name" data-i18n="lblName">Student Full Name</label>
           <input id="reg-name" class="g-input" type="text" placeholder="Enter your full name" autocomplete="off" />
         </div>
 
         <div class="g-field">
-          <label for="reg-email">Email Address</label>
+          <label for="reg-email" data-i18n="lblEmail">Email Address</label>
           <input id="reg-email" class="g-input" type="email" placeholder="you@example.com" autocomplete="off" />
         </div>
 
         <div class="g-field">
-          <label for="reg-subject">Subject Field / Stream</label>
-          <input id="reg-subject" class="g-input" type="text" placeholder="e.g. Science, Mathematics, Maritime Studies, IT..." autocomplete="off" />
+          <label for="reg-subject" data-i18n="lblSubject">Primary Subject / Stream</label>
+          <input id="reg-subject" class="g-input" type="text" placeholder="e.g. Science, Mathematics, Maritime, IT..." autocomplete="off" />
         </div>
 
         <div class="g-field">
-          <label for="reg-phone">Mobile Phone Number (For SMS OTP Verification)</label>
+          <label for="reg-phone" data-i18n="lblPhone">Mobile Phone Number (SMS Verification)</label>
           <div class="phone-row">
             <select id="reg-country" class="g-select">
               <option value="+94">+94 (LK)</option>
@@ -526,20 +639,29 @@
           </div>
         </div>
 
+        <details style="margin-bottom:14px; font-size:12px; color:var(--text-dim);">
+          <summary style="cursor:pointer;">Optional: Connect Real SMS Webhook URL (Twilio / Text.lk)</summary>
+          <input id="sms-webhook-url" class="g-input" style="margin-top:6px;" placeholder="https://your-sms-gateway.example.com/send-otp" />
+        </details>
+
         <div id="reg-error" style="color:#fca5a5; font-size:13px; margin-bottom:12px; display:none;"></div>
 
-        <button class="btn btn-primary w-full" onclick="sendPhoneOTP()">Continue &amp; Send Phone OTP →</button>
+        <button class="btn btn-primary w-full" onclick="sendPhoneOTP()" data-i18n="btnSendOtp">
+          Send Phone Verification Code →
+        </button>
       </div>
 
       <!-- STEP 2: 6-DIGIT PHONE OTP VERIFICATION -->
       <div id="auth-step-2" style="display:none;">
-        <h1>Verify your phone number</h1>
-        <p class="sub" id="otp-sent-label">Enter the 6-digit verification code sent to your phone.</p>
+        <h1 style="font-size:22px; font-weight:800; margin-bottom:5px;" data-i18n="otpTitle">Verify Phone Number</h1>
+        <p style="color:var(--text-muted); font-size:13.5px; margin-bottom:16px;" id="otp-sent-label">
+          Enter the 6-digit SMS code sent to your mobile.
+        </p>
 
         <div class="sms-sim-box">
-          <strong>📲 SMS Gateway Message:</strong> Your ScholarPulse verification code is
-          <span id="generated-otp-display" style="font-weight:800; font-size:15px; letter-spacing:2px; color:#fff;">------</span>
-          <div style="margin-top:6px;">
+          <strong>📲 SMS Verification Gateway:</strong> Code dispatched to your phone:
+          <span id="generated-otp-display" style="font-weight:800; font-size:16px; letter-spacing:2px; color:#fff;">------</span>
+          <div style="margin-top:8px; display:flex; gap:8px;">
             <button type="button" class="btn btn-secondary btn-sm" onclick="autoFillOTP()">Auto-Fill Code</button>
             <button type="button" class="btn btn-secondary btn-sm" onclick="sendPhoneOTP(true)">Resend SMS</button>
           </div>
@@ -558,7 +680,9 @@
 
         <div style="display:flex; gap:10px;">
           <button class="btn btn-secondary" onclick="backToStep1()">← Back</button>
-          <button class="btn btn-primary" style="flex:1;" onclick="verifyPhoneOTP()">Verify &amp; Enter LMS ✓</button>
+          <button class="btn btn-primary" style="flex:1;" onclick="verifyPhoneOTP()" data-i18n="btnVerify">
+            Verify &amp; Open Profile ✓
+          </button>
         </div>
       </div>
     </div>
@@ -567,7 +691,7 @@
   <!-- ================= 2. MAIN LMS WORKSPACE ================= -->
   <div id="app-shell" class="hidden">
 
-    <!-- COLLAPSIBLE LEFT NAVIGATION PANEL -->
+    <!-- COLLAPSIBLE SIDEBAR PANEL -->
     <aside id="sidebar">
       <div class="brand-bar">
         <div class="brand-title">
@@ -577,100 +701,207 @@
         <button class="btn btn-secondary btn-sm" onclick="toggleSidebar()" title="Hide Panel ([)">✕</button>
       </div>
 
+      <!-- LANGUAGE SWITCHER INSIDE SIDE PANEL -->
+      <div class="side-lang-box">
+        <span style="color:var(--text-muted); font-weight:600;" data-i18n="langSideLabel">Language / භාෂාව</span>
+        <button class="btn btn-cyber btn-sm" onclick="toggleLanguage()">
+          🌐 <span class="lang-label">සිංහල</span>
+        </button>
+      </div>
+
       <nav class="nav-list">
         <button class="nav-btn active" data-tab="tab-modules" onclick="switchTab('tab-modules', this)">
-          <span>🧩 Add-On Workspace</span>
+          <span data-i18n="navModules">🧩 Add-On Workspace</span>
           <span class="badge" id="badge-modules">0</span>
         </button>
+        <button class="nav-btn" data-tab="tab-profile" onclick="switchTab('tab-profile', this)">
+          <span data-i18n="navProfile">🎓 Student Profile &amp; Marks</span>
+          <span class="badge" id="badge-profile-pct">0%</span>
+        </button>
         <button class="nav-btn" data-tab="tab-notes" onclick="switchTab('tab-notes', this)">
-          <span>📄 PDF Notes &amp; AI Q&amp;A</span>
+          <span data-i18n="navNotes">📄 PDF Notes &amp; AI Q&amp;A</span>
           <span class="badge" id="badge-pdfs">0</span>
         </button>
         <button class="nav-btn" data-tab="tab-youtube" onclick="switchTab('tab-youtube', this)">
-          <span>▶️ YouTube Hub (30+)</span>
+          <span data-i18n="navYoutube">▶️ YouTube Hub (30+)</span>
           <span class="badge" id="badge-yt">0</span>
         </button>
         <button class="nav-btn" data-tab="tab-exam" onclick="switchTab('tab-exam', this)">
-          <span>📝 AI Online Exam</span>
+          <span data-i18n="navExam">📝 AI Online Exam</span>
           <span class="badge" id="badge-exams">0</span>
         </button>
         <button class="nav-btn" data-tab="tab-settings" onclick="switchTab('tab-settings', this)">
-          <span>⚙️ Icon &amp; Settings</span>
+          <span data-i18n="navSettings">⚙️ Effects &amp; Settings</span>
         </button>
       </nav>
 
       <div class="student-pill">
         <div style="font-weight:700; color:#fff;" id="side-student-name">Student</div>
         <div style="color:var(--accent-2); font-size:11.5px; margin-top:2px;" id="side-student-subject">Field</div>
-        <div style="color:var(--text-dim); font-size:11px; margin-top:4px;" id="side-student-phone">Verified</div>
-        <button class="btn btn-danger btn-sm w-full" style="margin-top:10px;" onclick="logoutStudent()">Sign Out / Switch Account</button>
+        <div style="color:#6ee7b7; font-size:11px; margin-top:3px;" id="side-student-phone">✓ Verified</div>
+        <button class="btn btn-danger btn-sm w-full" style="margin-top:10px;" onclick="logoutStudent()" data-i18n="btnLogout">
+          Sign Out / Switch Account
+        </button>
       </div>
     </aside>
 
-    <!-- MAIN CONTENT WORKSPACE -->
+    <!-- MAIN WORKSPACE AREA -->
     <main id="workspace">
-      <!-- TOP HEADER BAR WITH PANEL HIDE TOGGLE & WORK-DRIVEN PROGRESS -->
+      <!-- TOP HEADER BAR -->
       <header class="topbar">
         <div class="topbar-left">
           <button id="panel-toggle-btn" class="btn btn-secondary btn-sm" onclick="toggleSidebar()">
-            ☰ Hide Panel
+            ☰ <span data-i18n="btnHidePanel">Hide Panel</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="toggleLanguage()">
+            🌐 <span class="lang-label">සිංහල</span>
           </button>
           <div>
-            <h2 id="header-greeting" style="font-size:19px; font-weight:700;">Welcome</h2>
-            <div style="font-size:12.5px; color:var(--text-muted);" id="header-subline">Active Study Session</div>
+            <h2 id="header-greeting" style="font-size:18.5px; font-weight:800;">Welcome</h2>
+            <div style="font-size:12px; color:var(--text-muted);" id="header-subline">Active Study Session</div>
           </div>
         </div>
 
         <div class="progress-widget">
-          <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:600;">
-            <span>Work-Driven Progress</span>
+          <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
+            <span data-i18n="progLabel">Work-Driven Progress</span>
             <span id="progress-pct-text" style="color:var(--accent-2);">0%</span>
           </div>
           <div class="progress-track">
             <div id="progress-fill" class="progress-fill"></div>
           </div>
           <div style="font-size:11px; color:var(--text-dim); margin-top:4px;" id="progress-xp-label">
-            0 XP • Rises only when you study, upload PDFs, watch videos, or pass exams
+            0 XP • Rises only from your real study work
           </div>
         </div>
       </header>
 
-      <!-- TAB 1: DYNAMIC ADD-ON WORKSPACE MODULES (NOT STATIC CHECKBOXES) -->
+      <!-- ================= BUILT-IN STUDY FOCUS & AURA PHONK MUSIC BAR ================= -->
+      <div class="music-studio-bar">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div id="eq-visualizer" class="eq-bars">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div>
+            <div style="font-size:13px; font-weight:800; color:#fff;" data-i18n="musicTitle">
+              🎧 Study Focus &amp; Aura Phonk Studio
+            </div>
+            <div id="music-now-playing" style="font-size:11.5px; color:var(--accent-2);">
+              Select a Study Focus or Aura Phonk track to play
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+          <select id="music-track-select" class="g-select" style="width:auto; padding:7px 11px; font-size:12.5px;" onchange="changeMusicTrack()">
+            <optgroup label="🧠 Deep Study Focus">
+              <option value="focus_gamma">40Hz Gamma Brain Focus</option>
+              <option value="focus_brown">Deep Brown Noise (Calm)</option>
+              <option value="focus_rain">Rain &amp; Ocean Ambience</option>
+              <option value="focus_lofi">Lo-Fi Chill Study Chords</option>
+            </optgroup>
+            <optgroup label="⚡ Aura Phonk &amp; Motivation">
+              <option value="phonk_drift">Aura Drift Cowbell Phonk</option>
+              <option value="phonk_night">Night Drive Bass Phonk</option>
+              <option value="phonk_sigma">Sigma Aura Synth Beat</option>
+            </optgroup>
+          </select>
+
+          <button id="music-play-btn" class="btn btn-cyber btn-sm" onclick="toggleMusicPlay()">▶ Play</button>
+          <button class="btn btn-secondary btn-sm" onclick="stopMusic()">⏹ Stop</button>
+          <input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.45" style="width:80px;" oninput="updateMusicVolume(this.value)" title="Volume" />
+        </div>
+      </div>
+
+      <!-- ================= TAB 1: ADD-ON WORKSPACE MODULES (10+ LIVE TOOLS) ================= -->
       <section id="tab-modules" class="tab-view active">
         <div class="card-header">
           <div>
-            <h3 style="font-size:18px; font-weight:700;">Modular Study Workspace</h3>
-            <p style="font-size:13px; color:var(--text-muted);">Click any module below to actively add live tools onto your workspace board.</p>
+            <h3 style="font-size:18px; font-weight:800;" data-i18n="modHeading">Modular Study Workspace</h3>
+            <p style="font-size:13px; color:var(--text-muted);" data-i18n="modSub">
+              Click any tool below to add live interactive modules onto your dashboard.
+            </p>
           </div>
         </div>
 
         <div class="module-launcher">
-          <button class="btn btn-primary btn-sm" onclick="addWorkspaceModule('pomodoro')">+ Add Pomodoro Focus Timer</button>
-          <button class="btn btn-secondary btn-sm" onclick="addWorkspaceModule('countdown')">+ Add Exam Countdown</button>
-          <button class="btn btn-secondary btn-sm" onclick="addWorkspaceModule('tasks')">+ Add Study Task Board</button>
-          <button class="btn btn-secondary btn-sm" onclick="addWorkspaceModule('gradeCalc')">+ Add A+ Grade Target Calculator</button>
-          <button class="btn btn-secondary btn-sm" onclick="addWorkspaceModule('formulas')">+ Add Formula / Key Point Card</button>
-          <button class="btn btn-secondary btn-sm" onclick="addWorkspaceModule('scratchpad')">+ Add Quick Scratchpad</button>
-          <button class="btn btn-secondary btn-sm" onclick="addWorkspaceModule('unitConv')">+ Add Science &amp; Maritime Converter</button>
+          <button class="btn btn-primary btn-sm" onclick="addWorkspaceModule('pomodoro')">+ Pomodoro Focus Timer</button>
+          <button class="btn btn-secondary btn-sm" onclick="addWorkspaceModule('countdown')">+ Exam Countdown</button>
+          <button class="btn btn-secondary btn-sm" onclick="addWorkspaceModule('tasks')">+ Study Task Board</button>
+          <button class="btn btn-secondary btn-sm" onclick="addWorkspaceModule('gradeCalc')">+ A+ Grade Target Calculator</button>
+          <button class="btn btn-secondary btn-sm" onclick="addWorkspaceModule('flashcards')">+ Active Recall Flashcards</button>
+          <button class="btn btn-secondary btn-sm" onclick="addWorkspaceModule('formulas')">+ Formula &amp; Concept Card</button>
+          <button class="btn btn-secondary btn-sm" onclick="addWorkspaceModule('streak')">+ Daily Study Streak</button>
+          <button class="btn btn-secondary btn-sm" onclick="addWorkspaceModule('timetable')">+ Quick Timetable</button>
+          <button class="btn btn-secondary btn-sm" onclick="addWorkspaceModule('unitConv')">+ Science &amp; Maritime Converter</button>
+          <button class="btn btn-secondary btn-sm" onclick="addWorkspaceModule('scratchpad')">+ Quick Scratchpad</button>
         </div>
 
         <div id="active-modules-grid"></div>
         <div id="empty-modules-hint" class="card" style="text-align:center; padding:36px; color:var(--text-muted);">
-          No modules added yet. Click any <strong>"+ Add ..."</strong> button above to build your personal dashboard!
+          No modules added yet. Click any <strong>"+ ..."</strong> button above to build your personal study studio!
         </div>
       </section>
 
-      <!-- TAB 2: UNLIMITED PDF NOTES UPLOAD & GROUNDED AI Q&A -->
+      <!-- ================= TAB 2: STUDENT PROFILE, PERCENTAGE & SUBJECT MARKS ================= -->
+      <section id="tab-profile" class="tab-view">
+        <div class="profile-hero">
+          <div style="display:flex; align-items:center; gap:16px;">
+            <div class="avatar-circle" id="prof-avatar">S</div>
+            <div>
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <h2 id="prof-name" style="font-size:22px; font-weight:800;">Student Name</h2>
+                <span class="verified-chip">✓ Phone Verified</span>
+              </div>
+              <div id="prof-email" style="font-size:13px; color:var(--text-muted); margin-top:3px;">email@example.com</div>
+              <div id="prof-phone" style="font-size:13px; color:var(--accent-2); margin-top:2px;">+94 7X XXX XXXX</div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:14px; flex-wrap:wrap;">
+            <div class="card" style="padding:14px 18px; text-align:center; min-width:130px;">
+              <div style="font-size:11.5px; color:var(--text-muted);">Overall Progress</div>
+              <div id="prof-big-pct" style="font-size:26px; font-weight:900; color:var(--accent-2);">0%</div>
+            </div>
+            <div class="card" style="padding:14px 18px; text-align:center; min-width:130px;">
+              <div style="font-size:11.5px; color:var(--text-muted);">Total Study XP</div>
+              <div id="prof-big-xp" style="font-size:26px; font-weight:900; color:var(--accent-3);">0</div>
+            </div>
+            <div class="card" style="padding:14px 18px; text-align:center; min-width:130px;">
+              <div style="font-size:11.5px; color:var(--text-muted);">Average Mark</div>
+              <div id="prof-avg-mark" style="font-size:26px; font-weight:900; color:var(--success);">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title" data-i18n="subjMarksTitle">📊 Subject-Wise Marks &amp; Performance Report</h3>
+              <p style="font-size:12.5px; color:var(--text-muted);">
+                Your marks automatically update based on your Online Exams, PDF Notes, Study Tasks, and Focus work. You can also add more subjects below.
+              </p>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <input id="new-subject-input" class="g-input" style="width:190px; padding:7px 11px;" placeholder="Add Subject (e.g. Maths)" />
+              <button class="btn btn-primary btn-sm" onclick="addStudentSubject()">+ Add Subject</button>
+            </div>
+          </div>
+
+          <div id="subject-marks-list"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: UNLIMITED PDF NOTES UPLOAD & AI Q&A ================= -->
       <section id="tab-notes" class="tab-view">
         <div class="grid-2">
-          <!-- LEFT: UPLOAD UNLIMITED PDFs -->
           <div class="card">
             <div class="card-header">
               <h3 class="card-title">📚 Upload PDF &amp; Text Notes (Unlimited)</h3>
               <span class="badge" id="total-words-badge">0 words indexed</span>
             </div>
             <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">
-              Upload as many <strong>.pdf</strong>, <strong>.txt</strong>, or <strong>.md</strong> files as you want. The AI reads your uploaded PDFs directly to answer questions and generate exams.
+              Upload unlimited <strong>.pdf</strong>, <strong>.txt</strong>, or <strong>.md</strong> files. Your AI Tutor and Online Exam Generator read them directly.
             </p>
 
             <input id="pdf-file-input" type="file" accept=".pdf,.txt,.md,.csv" multiple style="display:none;" onchange="handlePDFUploads(event)" />
@@ -679,7 +910,7 @@
               <button class="btn btn-secondary" onclick="toggleManualNoteBox()">+ Paste Quick Note</button>
             </div>
 
-            <div id="manual-note-box" style="display:none; margin-bottom:14px; background:#090e1a; padding:12px; border-radius:10px; border:1px solid var(--border);">
+            <div id="manual-note-box" style="display:none; margin-bottom:14px; background:#080d1a; padding:12px; border-radius:10px; border:1px solid var(--border);">
               <input id="manual-note-title" class="g-input" placeholder="Lesson / Note Title" style="margin-bottom:8px;" />
               <textarea id="manual-note-text" class="g-textarea" rows="4" placeholder="Paste your lesson notes here..."></textarea>
               <button class="btn btn-success btn-sm" style="margin-top:8px;" onclick="saveManualNote()">Save Note to Library</button>
@@ -689,14 +920,13 @@
             <div id="pdf-library-list" style="max-height:360px; overflow-y:auto;"></div>
           </div>
 
-          <!-- RIGHT: AI Q&A GROUNDED IN UPLOADED PDFs -->
           <div class="card">
             <div class="card-header">
               <h3 class="card-title">🤖 AI Notes Tutor (Grounded in Your PDFs)</h3>
               <button class="btn btn-secondary btn-sm" onclick="clearAIChat()">Clear Chat</button>
             </div>
             <div id="ai-chat-box" class="chat-box">
-              <div class="msg ai">Upload your PDF notes on the left, then ask me anything about your lessons! I will search your uploaded PDFs and give exact answers &amp; summaries.</div>
+              <div class="msg ai">Upload your PDF notes on the left, then ask any question about your lessons!</div>
             </div>
             <div style="display:flex; gap:8px;">
               <input id="ai-question-input" class="g-input" placeholder="Ask a question from your uploaded PDF notes..." onkeydown="if(event.key==='Enter') askNotesAI()" />
@@ -706,13 +936,13 @@
         </div>
       </section>
 
-      <!-- TAB 3: YOUTUBE VIDEO HUB (20-30+ VIDEOS BULK & SINGLE UPLOAD) -->
+      <!-- ================= TAB 4: YOUTUBE VIDEO HUB (20-30+ VIDEOS) ================= -->
       <section id="tab-youtube" class="tab-view">
         <div class="card" style="margin-bottom:18px;">
           <div class="card-header">
             <div>
               <h3 class="card-title">▶️ YouTube Lesson Library (Add 20–30+ Videos Easily)</h3>
-              <p style="font-size:13px; color:var(--text-muted);">Add single YouTube links or paste 20–30+ YouTube URLs (one per line) to build your full video course library.</p>
+              <p style="font-size:13px; color:var(--text-muted);">Add single YouTube links or paste 20–30+ YouTube URLs (one per line) to build your video library.</p>
             </div>
             <span class="badge" id="yt-count-badge">0 Videos Saved</span>
           </div>
@@ -736,7 +966,6 @@
             </div>
           </div>
 
-          <!-- INLINE PLAYER -->
           <div id="yt-player-wrap" style="display:none; margin-top:18px; background:#070b14; padding:14px; border-radius:12px; border:1px solid var(--border);">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
               <strong id="yt-now-playing">Now Playing</strong>
@@ -751,23 +980,23 @@
         <div id="yt-videos-grid" class="yt-grid"></div>
       </section>
 
-      <!-- TAB 4: INSTANT AI ONLINE EXAM GENERATOR FROM LESSON NAME -->
+      <!-- ================= TAB 5: INSTANT AI ONLINE EXAM GENERATOR ================= -->
       <section id="tab-exam" class="tab-view">
         <div class="card" style="margin-bottom:18px;">
           <div class="card-header">
             <div>
               <h3 class="card-title">📝 Instant AI Online Exam Generator</h3>
-              <p style="font-size:13px; color:var(--text-muted);">Type any lesson name &amp; instructions — the AI immediately builds a fresh custom quiz (using your uploaded PDFs + subject intelligence).</p>
+              <p style="font-size:13px; color:var(--text-muted);">Type any lesson name &amp; instructions — your exam score directly boosts your Subject Marks!</p>
             </div>
           </div>
 
           <div class="grid-3">
             <div>
-              <label style="font-size:12px; color:var(--text-muted); font-weight:600;">Lesson / Topic Name *</label>
+              <label style="font-size:12px; color:var(--text-muted); font-weight:600;">Subject / Lesson Name *</label>
               <input id="exam-lesson-name" class="g-input" style="margin-top:6px;" placeholder="e.g. Electrolysis, Trigonometry, Cell Division..." />
             </div>
             <div>
-              <label style="font-size:12px; color:var(--text-muted); font-weight:600;">Number of Questions &amp; Difficulty</label>
+              <label style="font-size:12px; color:var(--text-muted); font-weight:600;">Questions &amp; Difficulty</label>
               <div style="display:flex; gap:8px; margin-top:6px;">
                 <select id="exam-q-count" class="g-select">
                   <option value="5">5 Questions</option>
@@ -797,41 +1026,52 @@
         <div id="exam-arena"></div>
       </section>
 
-      <!-- TAB 5: BROWSER TAB ICON UPLOADER & ACCOUNT SETTINGS -->
+      <!-- ================= TAB 6: CLICK EFFECTS, TAB ICON & SETTINGS ================= -->
       <section id="tab-settings" class="tab-view">
-        <div class="grid-2">
+        <div class="grid-3">
           <div class="card">
-            <h3 class="card-title" style="margin-bottom:10px;">🖼️ Custom Browser Tab Icon (Favicon)</h3>
-            <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">
-              Upload any PNG, JPG, or SVG logo image to change the browser tab icon at the top of your window.
+            <h3 class="card-title" style="margin-bottom:10px;">✨ Anywhere Click Effect Style</h3>
+            <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">
+              Choose the visual animation that bursts whenever you click anywhere on the website.
             </p>
-            <input id="favicon-upload" type="file" accept="image/*" style="margin-bottom:12px;" onchange="updateCustomFavicon(event)" />
-            <div style="display:flex; gap:10px;">
-              <button class="btn btn-secondary btn-sm" onclick="resetDefaultFavicon()">Reset Default Crest</button>
-            </div>
+            <select id="click-effect-select" class="g-select" onchange="setClickEffectStyle(this.value)">
+              <option value="both">Neon Ripple + Particle Sparks (Default)</option>
+              <option value="ripple">Neon Shockwave Ripple Only</option>
+              <option value="sparks">Stardust Particle Sparks Only</option>
+              <option value="off">Off</option>
+            </select>
           </div>
 
           <div class="card">
-            <h3 class="card-title" style="margin-bottom:10px;">👤 Student Profile &amp; Data Reset</h3>
-            <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">
-              Your account, PDFs, YouTube library, and workspace modules are stored locally in your browser.
+            <h3 class="card-title" style="margin-bottom:10px;">🖼️ Custom Browser Tab Icon</h3>
+            <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">
+              Upload any PNG, JPG, or SVG logo image for your browser tab icon.
+            </p>
+            <input id="favicon-upload" type="file" accept="image/*" style="margin-bottom:10px;" onchange="updateCustomFavicon(event)" />
+            <button class="btn btn-secondary btn-sm" onclick="resetDefaultFavicon()">Reset Default Crest</button>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:10px;">🔄 Account &amp; Data Reset</h3>
+            <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">
+              Clear all stored profile data, marks, PDFs, and videos to start fresh.
             </p>
             <button class="btn btn-danger btn-sm" onclick="factoryResetApp()">Reset All LMS Data</button>
           </div>
         </div>
       </section>
 
-      <!-- CONTAINER WHERE FUTURE HTML PATCHES RENDER -->
+      <!-- DYNAMIC INJECTED HTML UPDATE CONTAINER -->
       <div id="injected-html-updates"></div>
 
-      <!-- ================= DISCREET BOTTOM FUTURE HTML UPDATE MODEL LOADER ================= -->
+      <!-- ================= DISCREET BOTTOM FUTURE HTML UPDATE LOADER ================= -->
       <footer id="system-patch-dock">
         <details class="patch-drawer">
-          <summary>⚙️ v2.4 • Future Model / HTML Patch</summary>
+          <summary>⚙️ v3.0 • Future Model / HTML Patch</summary>
           <div class="patch-panel">
             <div>
               <strong style="color:var(--text-muted); display:block;">Upload Future HTML Update / Module</strong>
-              <span>Upload a newer <code>.html</code> update file and click Apply &amp; Refresh to upgrade your LMS without losing your notes or videos.</span>
+              <span>Upload a newer <code>.html</code> update file and click Apply &amp; Refresh to upgrade your LMS without losing your notes or marks.</span>
             </div>
             <input id="future-html-file" type="file" accept=".html,.htm" />
             <button class="btn btn-secondary btn-sm" onclick="applyFutureHTMLUpdate()">Upload &amp; Refresh Update</button>
@@ -848,18 +1088,79 @@
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
+    /* ================= BILINGUAL DICTIONARY (ENGLISH / සිංහල) ================= */
+    const I18N = {
+      en: {
+        authSub: 'Student Account & Phone OTP',
+        regTitle: 'Create Student Account',
+        regDesc: 'Enter your own details below to register and verify your mobile number.',
+        lblName: 'Student Full Name',
+        lblEmail: 'Email Address',
+        lblSubject: 'Primary Subject / Stream',
+        lblPhone: 'Mobile Phone Number (SMS Verification)',
+        btnSendOtp: 'Send Phone Verification Code →',
+        otpTitle: 'Verify Phone Number',
+        btnVerify: 'Verify & Open Profile ✓',
+        langSideLabel: 'Language / භාෂාව',
+        navModules: '🧩 Add-On Workspace',
+        navProfile: '🎓 Student Profile & Marks',
+        navNotes: '📄 PDF Notes & AI Q&A',
+        navYoutube: '▶️ YouTube Hub (30+)',
+        navExam: '📝 AI Online Exam',
+        navSettings: '⚙️ Effects & Settings',
+        btnLogout: 'Sign Out / Switch Account',
+        btnHidePanel: 'Hide Panel',
+        btnShowPanel: 'Show Panel',
+        progLabel: 'Work-Driven Progress',
+        musicTitle: '🎧 Study Focus & Aura Phonk Studio',
+        modHeading: 'Modular Study Workspace',
+        modSub: 'Click any tool below to add live interactive modules onto your dashboard.',
+        subjMarksTitle: '📊 Subject-Wise Marks & Performance Report'
+      },
+      si: {
+        authSub: 'ශිෂ්‍ය ගිණුම සහ දුරකථන සත්‍යාපනය',
+        regTitle: 'ශිෂ්‍ය ගිණුම සාදන්න',
+        regDesc: 'ලියාපදිංචි වීමට සහ ඔබගේ දුරකථන අංකය තහවුරු කිරීමට පහත විස්තර පුරවන්න.',
+        lblName: 'ශිෂ්‍යයාගේ සම්පූර්ණ නම',
+        lblEmail: 'විද්‍යුත් තැපෑල (Email)',
+        lblSubject: 'ප්‍රධාන විෂය / අංශය',
+        lblPhone: 'ජංගම දුරකථන අංකය (SMS OTP සඳහා)',
+        btnSendOtp: 'දුරකථනයට Verification Code යවන්න →',
+        otpTitle: 'දුරකථන අංකය තහවුරු කරන්න',
+        btnVerify: 'තහවුරු කර Profile එකට යන්න ✓',
+        langSideLabel: 'භාෂාව / Language',
+        navModules: '🧩 අමතර මෙවලම් (Modules)',
+        navProfile: '🎓 ශිෂ්‍ය Profile සහ ලකුණු',
+        navNotes: '📄 PDF සටහන් සහ AI ගුරු',
+        navYoutube: '▶️ YouTube පාඩම් (30+)',
+        navExam: '📝 AI ඔන්ලයින් විභාග',
+        navSettings: '⚙️ Effects සහ සැකසුම්',
+        btnLogout: 'ගිණුමෙන් ඉවත් වන්න',
+        btnHidePanel: 'පැනලය සඟවන්න',
+        btnShowPanel: 'පැනලය පෙන්වන්න',
+        progLabel: 'වැඩ මත පදනම් වූ ප්‍රගතිය',
+        musicTitle: '🎧 පාඩම් Focus සහ Aura Phonk සංගීතය',
+        modHeading: 'ඔබේ අධ්‍යයන වැඩබිම (Workspace)',
+        modSub: 'පහත බට්න් ක්ලික් කර ඔබේ වැඩබිමට අලුත් මෙවලම් එකතු කරගන්න.',
+        subjMarksTitle: '📊 විෂය අනුව ලැබුණු ලකුණු සහ ප්‍රගති වාර්තාව'
+      }
+    };
+
     /* ================= STATE & STORAGE ================= */
-    const STORAGE_KEY = 'scholarpulse_v3_state';
-    const PATCH_KEY = 'scholarpulse_v3_html_patch';
+    const STORAGE_KEY = 'scholarpulse_ultra_v4';
+    const PATCH_KEY = 'scholarpulse_ultra_v4_patch';
     const DEFAULT_FAVICON = document.getElementById('dynamic-favicon').href;
 
     let state = {
+      lang: 'en',
       user: null, // { name, email, subject, phone, verified: true }
       xp: 0,
       sidebarHidden: false,
-      modules: [], // [{ id, type, data }]
-      pdfs: [],    // [{ id, name, text, wordCount, date }]
-      videos: [],  // [{ id, ytId, title, url }]
+      clickEffect: 'both',
+      subjects: [], // [{ name, examScores: [], activityPoints: 0 }]
+      modules: [],
+      pdfs: [],
+      videos: [],
       examsCompleted: 0,
       customFavicon: null
     };
@@ -873,8 +1174,7 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
-          state = { ...state, ...parsed };
+          state = { ...state, ...JSON.parse(raw) };
         }
       } catch (e) { console.warn('State load fallback', e); }
     }
@@ -883,43 +1183,259 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
-        alert('Storage limit reached! Consider removing very large PDFs if needed.');
+        alert('Browser storage full! Remove very large PDFs if needed.');
       }
       updateTopProgress();
       updateBadges();
+      renderProfileAndMarks();
     }
 
-    function addXP(points) {
+    function addXP(points, subjectHint = '') {
       state.xp = (state.xp || 0) + points;
+      if (state.subjects.length) {
+        const match = state.subjects.find(s =>
+          subjectHint && s.name.toLowerCase().includes(subjectHint.toLowerCase())
+        ) || state.subjects[0];
+        match.activityPoints = (match.activityPoints || 0) + points;
+      }
       saveState();
     }
 
-    function updateTopProgress() {
-      // 1000 XP = 100% real work-driven progress
-      const pct = Math.min(100, Math.round((state.xp / 1000) * 100));
-      document.getElementById('progress-pct-text').textContent = pct + '%';
-      document.getElementById('progress-fill').style.width = pct + '%';
-      document.getElementById('progress-xp-label').textContent =
-        `${state.xp} XP • Rises only when you study, upload PDFs, watch videos, or pass exams`;
+    /* ================= ANYWHERE CLICK RIPPLE + SPARKS EFFECT ================= */
+    document.addEventListener('pointerdown', (e) => {
+      if (state.clickEffect === 'off') return;
+      const x = e.clientX;
+      const y = e.clientY;
+
+      if (state.clickEffect === 'both' || state.clickEffect === 'ripple') {
+        const ripple = document.createElement('div');
+        ripple.className = 'click-ripple';
+        ripple.style.left = x + 'px';
+        ripple.style.top = y + 'px';
+        document.body.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 680);
+      }
+
+      if (state.clickEffect === 'both' || state.clickEffect === 'sparks') {
+        const colors = ['#06b6d4', '#6366f1', '#a855f7', '#38bdf8', '#f472b6'];
+        for (let i = 0; i < 8; i++) {
+          const spark = document.createElement('div');
+          spark.className = 'click-spark';
+          const angle = (Math.PI * 2 * i) / 8 + (Math.random() * 0.4);
+          const dist = 28 + Math.random() * 26;
+          spark.style.left = x + 'px';
+          spark.style.top = y + 'px';
+          spark.style.background = colors[i % colors.length];
+          spark.style.boxShadow = `0 0 8px ${colors[i % colors.length]}`;
+          spark.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+          spark.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+          document.body.appendChild(spark);
+          setTimeout(() => spark.remove(), 620);
+        }
+      }
+    });
+
+    function setClickEffectStyle(val) {
+      state.clickEffect = val;
+      saveState();
     }
 
-    function updateBadges() {
-      document.getElementById('badge-modules').textContent = state.modules.length;
-      document.getElementById('badge-pdfs').textContent = state.pdfs.length;
-      document.getElementById('badge-yt').textContent = state.videos.length;
-      document.getElementById('badge-exams').textContent = state.examsCompleted;
-      document.getElementById('yt-count-badge').textContent = `${state.videos.length} Videos Saved`;
-      const totalWords = state.pdfs.reduce((sum, p) => sum + (p.wordCount || 0), 0);
-      document.getElementById('total-words-badge').textContent = `${totalWords.toLocaleString()} words indexed`;
+    /* ================= LANGUAGE SWITCHER (ENGLISH / සිංහල) ================= */
+    function toggleLanguage() {
+      state.lang = state.lang === 'en' ? 'si' : 'en';
+      applyLanguage();
+      saveState();
     }
 
-    /* ================= 1. BLANK STUDENT GOOGLE-STYLE REGISTRATION & PHONE OTP ================= */
-    function sendPhoneOTP(isResend = false) {
+    function applyLanguage() {
+      const dict = I18N[state.lang] || I18N.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll('.lang-label').forEach(el => {
+        el.textContent = state.lang === 'en' ? 'සිංහල' : 'English';
+      });
+      const panelSpan = document.querySelector('#panel-toggle-btn span');
+      if (panelSpan) {
+        panelSpan.textContent = state.sidebarHidden ? dict.btnShowPanel : dict.btnHidePanel;
+      }
+    }
+
+    /* ================= WEB AUDIO STUDY FOCUS & AURA PHONK SYNTHESIZER ================= */
+    let audioCtx = null;
+    let musicTimer = null;
+    let noiseNode = null;
+    let masterGain = null;
+    let isMusicPlaying = false;
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = parseFloat(document.getElementById('music-volume').value) || 0.45;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function updateMusicVolume(val) {
+      if (masterGain) masterGain.gain.value = parseFloat(val);
+    }
+
+    function stopMusic() {
+      isMusicPlaying = false;
+      clearInterval(musicTimer);
+      if (noiseNode) {
+        try { noiseNode.stop(); noiseNode.disconnect(); } catch (e) {}
+        noiseNode = null;
+      }
+      document.getElementById('eq-visualizer').classList.remove('playing');
+      document.getElementById('music-play-btn').textContent = '▶ Play';
+    }
+
+    function toggleMusicPlay() {
+      if (isMusicPlaying) {
+        stopMusic();
+      } else {
+        startSelectedTrack();
+      }
+    }
+
+    function changeMusicTrack() {
+      if (isMusicPlaying) startSelectedTrack();
+    }
+
+    function startSelectedTrack() {
+      stopMusic();
+      ensureAudioCtx();
+      isMusicPlaying = true;
+      document.getElementById('eq-visualizer').classList.add('playing');
+      document.getElementById('music-play-btn').textContent = '⏸ Pause';
+
+      const sel = document.getElementById('music-track-select');
+      const track = sel.value;
+      const label = sel.options[sel.selectedIndex].text;
+      document.getElementById('music-now-playing').textContent = 'Playing: ' + label;
+
+      if (track === 'focus_brown' || track === 'focus_rain') {
+        const bufferSize = audioCtx.sampleRate * 2;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        let lastOut = 0.0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          data[i] = (lastOut + (0.02 * white)) / 1.02;
+          lastOut = data[i];
+          data[i] *= track === 'focus_rain' ? 1.8 : 2.6;
+        }
+        noiseNode = audioCtx.createBufferSource();
+        noiseNode.buffer = buffer;
+        noiseNode.loop = true;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = track === 'focus_rain' ? 950 : 340;
+        noiseNode.connect(filter);
+        filter.connect(masterGain);
+        noiseNode.start();
+      } else if (track === 'focus_gamma') {
+        // 200Hz left + 240Hz right = 40Hz Gamma Focus binaural beat
+        const oscL = audioCtx.createOscillator();
+        const oscR = audioCtx.createOscillator();
+        oscL.frequency.value = 200;
+        oscR.frequency.value = 240;
+        const g = audioCtx.createGain();
+        g.gain.value = 0.16;
+        oscL.connect(g);
+        oscR.connect(g);
+        g.connect(masterGain);
+        oscL.start();
+        oscR.start();
+        noiseNode = { stop: () => { oscL.stop(); oscR.stop(); }, disconnect: () => g.disconnect() };
+      } else if (track === 'focus_lofi') {
+        const chords = [
+          [261.63, 329.63, 392.00, 493.88],
+          [220.00, 261.63, 329.63, 392.00],
+          [174.61, 220.00, 261.63, 329.63],
+          [196.00, 246.94, 293.66, 349.23]
+        ];
+        let step = 0;
+        const playChord = () => {
+          const now = audioCtx.currentTime;
+          chords[step % chords.length].forEach(freq => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.exponentialRampToValueAtTime(0.08, now + 0.15);
+            g.gain.exponentialRampToValueAtTime(0.0008, now + 1.8);
+            osc.connect(g);
+            g.connect(masterGain);
+            osc.start(now);
+            osc.stop(now + 1.85);
+          });
+          step++;
+        };
+        playChord();
+        musicTimer = setInterval(playChord, 1900);
+      } else {
+        // AURA PHONK SYNTHESIZER (808 Bass + Iconic Cowbell Melody + Punch Kick)
+        const cowbellPatterns = {
+          phonk_drift: [587.33, 587.33, 698.46, 587.33, 880.00, 783.99, 698.46, 523.25],
+          phonk_night: [440.00, 523.25, 659.25, 587.33, 523.25, 493.88, 440.00, 392.00],
+          phonk_sigma: [329.63, 329.63, 493.88, 440.00, 392.00, 369.99, 329.63, 293.66]
+        };
+        const notes = cowbellPatterns[track] || cowbellPatterns.phonk_drift;
+        let beat = 0;
+        musicTimer = setInterval(() => {
+          const now = audioCtx.currentTime;
+          // 808 Sub Kick on every 2nd 8th-note
+          if (beat % 2 === 0) {
+            const kick = audioCtx.createOscillator();
+            const kg = audioCtx.createGain();
+            kick.type = 'sine';
+            kick.frequency.setValueAtTime(135, now);
+            kick.frequency.exponentialRampToValueAtTime(38, now + 0.22);
+            kg.gain.setValueAtTime(0.45, now);
+            kg.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            kick.connect(kg);
+            kg.connect(masterGain);
+            kick.start(now);
+            kick.stop(now + 0.3);
+          }
+          // Phonk Cowbell Synth
+          const freq = notes[beat % notes.length];
+          const cb1 = audioCtx.createOscillator();
+          const cb2 = audioCtx.createOscillator();
+          const cbg = audioCtx.createGain();
+          cb1.type = 'square';
+          cb2.type = 'sawtooth';
+          cb1.frequency.setValueAtTime(freq, now);
+          cb2.frequency.setValueAtTime(freq * 1.48, now);
+          cbg.gain.setValueAtTime(0.11, now);
+          cbg.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+          cb1.connect(cbg);
+          cb2.connect(cbg);
+          cbg.connect(masterGain);
+          cb1.start(now);
+          cb2.start(now);
+          cb1.stop(now + 0.2);
+          cb2.stop(now + 0.2);
+          beat++;
+        }, 230);
+      }
+    }
+
+    /* ================= 1. BLANK REGISTRATION & PHONE OTP VERIFICATION ================= */
+    async function sendPhoneOTP(isResend = false) {
       const name = document.getElementById('reg-name').value.trim();
       const email = document.getElementById('reg-email').value.trim();
       const subject = document.getElementById('reg-subject').value.trim();
       const code = document.getElementById('reg-country').value;
       const phone = document.getElementById('reg-phone').value.trim();
+      const webhook = document.getElementById('sms-webhook-url').value.trim();
       const errEl = document.getElementById('reg-error');
 
       if (!name || !email || !email.includes('@') || !subject || phone.length < 7) {
@@ -931,6 +1447,19 @@
 
       pendingRegistration = { name, email, subject, phone: `${code} ${phone}` };
       generatedOTP = String(Math.floor(100000 + Math.random() * 900000));
+
+      // Optional real SMS webhook dispatch if user provided an API endpoint
+      if (webhook) {
+        try {
+          await fetch(webhook, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ phone: pendingRegistration.phone, otp: generatedOTP })
+          });
+        } catch (err) {
+          console.warn('Webhook fallback to local SMS gateway display', err);
+        }
+      }
 
       document.getElementById('otp-sent-label').textContent =
         `Enter the 6-digit SMS code sent to ${pendingRegistration.phone}`;
@@ -954,7 +1483,6 @@
       });
     }
 
-    // OTP auto-advance typing
     document.querySelectorAll('.otp-digit').forEach((inp, idx, arr) => {
       inp.addEventListener('input', () => {
         inp.value = inp.value.replace(/\D/g, '');
@@ -975,6 +1503,9 @@
       }
       errEl.style.display = 'none';
       state.user = { ...pendingRegistration, verified: true };
+      if (!state.subjects.length) {
+        state.subjects = [{ name: pendingRegistration.subject, examScores: [], activityPoints: 0 }];
+      }
       saveState();
       enterLMS();
     }
@@ -984,20 +1515,23 @@
       document.getElementById('app-shell').classList.remove('hidden');
 
       document.getElementById('side-student-name').textContent = state.user.name;
-      document.getElementById('side-student-subject').textContent = `Field: ${state.user.subject}`;
+      document.getElementById('side-student-subject').textContent = state.user.subject;
       document.getElementById('side-student-phone').textContent = `✓ ${state.user.phone}`;
       document.getElementById('header-greeting').textContent = `Welcome, ${state.user.name}`;
       document.getElementById('header-subline').textContent = `${state.user.subject} • ${state.user.email}`;
 
+      document.getElementById('click-effect-select').value = state.clickEffect || 'both';
+
       if (state.sidebarHidden) {
         document.getElementById('app-shell').classList.add('panel-hidden');
-        document.getElementById('panel-toggle-btn').textContent = '☰ Show Panel';
       }
       if (state.customFavicon) {
         document.getElementById('dynamic-favicon').href = state.customFavicon;
       }
 
+      applyLanguage();
       renderModules();
+      renderProfileAndMarks();
       renderPDFLibrary();
       renderYouTubeGrid();
       updateTopProgress();
@@ -1006,18 +1540,18 @@
     }
 
     function logoutStudent() {
+      stopMusic();
       state.user = null;
       saveState();
       location.reload();
     }
 
-    /* ================= 2. PANEL HIDE / COLLAPSE TOGGLE ================= */
+    /* ================= 2. PANEL HIDE & TAB NAVIGATION ================= */
     function toggleSidebar() {
       const shell = document.getElementById('app-shell');
-      const btn = document.getElementById('panel-toggle-btn');
       state.sidebarHidden = !state.sidebarHidden;
       shell.classList.toggle('panel-hidden', state.sidebarHidden);
-      btn.textContent = state.sidebarHidden ? '☰ Show Panel' : '☰ Hide Panel';
+      applyLanguage();
       saveState();
     }
 
@@ -1034,17 +1568,114 @@
       if (btnEl) btnEl.classList.add('active');
     }
 
-    /* ================= 3. REAL ADD-ON WORKSPACE MODULES ================= */
+    /* ================= 3. PROGRESS & STUDENT PROFILE + SUBJECT MARKS ================= */
+    function updateTopProgress() {
+      const pct = Math.min(100, Math.round((state.xp / 1000) * 100));
+      document.getElementById('progress-pct-text').textContent = pct + '%';
+      document.getElementById('progress-fill').style.width = pct + '%';
+      document.getElementById('badge-profile-pct').textContent = pct + '%';
+      document.getElementById('progress-xp-label').textContent =
+        `${state.xp} XP • Rises only from your real study work`;
+    }
+
+    function updateBadges() {
+      document.getElementById('badge-modules').textContent = state.modules.length;
+      document.getElementById('badge-pdfs').textContent = state.pdfs.length;
+      document.getElementById('badge-yt').textContent = state.videos.length;
+      document.getElementById('badge-exams').textContent = state.examsCompleted;
+      document.getElementById('yt-count-badge').textContent = `${state.videos.length} Videos Saved`;
+      const totalWords = state.pdfs.reduce((sum, p) => sum + (p.wordCount || 0), 0);
+      document.getElementById('total-words-badge').textContent = `${totalWords.toLocaleString()} words indexed`;
+    }
+
+    function computeSubjectMark(subj) {
+      // Combine exam average (70% weight when exams exist) + continuous study activity points (up to 30 or 100%)
+      const activityScore = Math.min(100, Math.round((subj.activityPoints || 0) / 3));
+      if (subj.examScores && subj.examScores.length > 0) {
+        const examAvg = subj.examScores.reduce((a, b) => a + b, 0) / subj.examScores.length;
+        return Math.min(100, Math.round(examAvg * 0.75 + activityScore * 0.25));
+      }
+      return activityScore;
+    }
+
+    function getLetterGrade(mark) {
+      if (mark >= 85) return 'A+';
+      if (mark >= 75) return 'A';
+      if (mark >= 65) return 'B';
+      if (mark >= 50) return 'C';
+      if (mark >= 35) return 'S';
+      return 'W (Keep Practicing)';
+    }
+
+    function addStudentSubject() {
+      const inp = document.getElementById('new-subject-input');
+      const name = inp.value.trim();
+      if (!name) return;
+      state.subjects.push({ name, examScores: [], activityPoints: 0 });
+      inp.value = '';
+      saveState();
+    }
+
+    function renderProfileAndMarks() {
+      if (!state.user) return;
+      document.getElementById('prof-avatar').textContent = state.user.name.charAt(0).toUpperCase();
+      document.getElementById('prof-name').textContent = state.user.name;
+      document.getElementById('prof-email').textContent = state.user.email;
+      document.getElementById('prof-phone').textContent = `✓ ${state.user.phone}`;
+
+      const overallPct = Math.min(100, Math.round((state.xp / 1000) * 100));
+      document.getElementById('prof-big-pct').textContent = overallPct + '%';
+      document.getElementById('prof-big-xp').textContent = state.xp;
+
+      const list = document.getElementById('subject-marks-list');
+      if (!state.subjects.length) {
+        list.innerHTML = '<div style="color:var(--text-dim);">No subjects added yet.</div>';
+        return;
+      }
+
+      let totalMarkSum = 0;
+      list.innerHTML = state.subjects.map((s, idx) => {
+        const mark = computeSubjectMark(s);
+        totalMarkSum += mark;
+        const grade = getLetterGrade(mark);
+        const examCount = (s.examScores || []).length;
+        return `
+          <div class="subject-mark-row">
+            <div>
+              <div style="font-weight:700; font-size:15px;">📘 ${s.name}</div>
+              <div style="font-size:12px; color:var(--text-muted);">
+                Exams Taken: ${examCount} • Study Activity XP: ${s.activityPoints || 0}
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="text-align:right;">
+                <div style="font-size:20px; font-weight:800; color:#fff;">${mark} / 100</div>
+                <div style="font-size:11px; color:var(--text-dim);">Calculated Subject Score</div>
+              </div>
+              <span class="grade-pill">${grade}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const avg = Math.round(totalMarkSum / state.subjects.length);
+      document.getElementById('prof-avg-mark').textContent = avg + '%';
+    }
+
+    /* ================= 4. ADD-ON WORKSPACE MODULES (10+ LIVE TOOLS) ================= */
     function addWorkspaceModule(type) {
       const id = 'mod_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
       const defaults = {
-        pomodoro: { mins: 25, secs: 0 },
-        countdown: { title: 'Final Exam', date: '' },
+        pomodoro: {},
+        countdown: { title: 'Term / Final Exam', date: '' },
         tasks: { items: [] },
         gradeCalc: { current: '', target: '85' },
+        flashcards: { cards: [], idx: 0, flipped: false },
         formulas: { cards: [] },
-        scratchpad: { text: '' },
-        unitConv: { val: 1, mode: 'knots_kmh' }
+        streak: { days: 1, lastDate: new Date().toDateString() },
+        timetable: { slots: [] },
+        unitConv: {},
+        scratchpad: { text: '' }
       };
       state.modules.push({ id, type, data: defaults[type] || {} });
       addXP(10);
@@ -1073,12 +1704,11 @@
               <span class="card-title">⏱️ Pomodoro Focus Timer</span>
               <button class="btn btn-danger btn-sm" onclick="removeModule('${mod.id}')">Remove</button>
             </div>
-            <div id="pomo-disp-${mod.id}" style="font-size:34px; font-weight:800; text-align:center; margin:12px 0; color:var(--accent-2);">25:00</div>
+            <div id="pomo-disp-${mod.id}" style="font-size:34px; font-weight:800; text-align:center; margin:10px 0; color:var(--accent-2);">25:00</div>
             <div style="display:flex; gap:8px; justify-content:center;">
               <button class="btn btn-primary btn-sm" onclick="startPomo('${mod.id}')">Start 25m</button>
-              <button class="btn btn-secondary btn-sm" onclick="completePomoSession('${mod.id}')">Log Completed (+30 XP)</button>
-            </div>
-          `;
+              <button class="btn btn-secondary btn-sm" onclick="completePomoSession('${mod.id}')">Log Done (+30 XP)</button>
+            </div>`;
         } else if (mod.type === 'countdown') {
           const daysLeft = mod.data.date
             ? Math.max(0, Math.ceil((new Date(mod.data.date) - new Date()) / 86400000))
@@ -1092,8 +1722,7 @@
               onchange="updateModData('${mod.id}', 'title', this.value)" />
             <input type="date" class="g-input" value="${mod.data.date || ''}"
               onchange="updateModData('${mod.id}', 'date', this.value); renderModules();" />
-            <div style="margin-top:12px; font-size:22px; font-weight:800; color:var(--warning);">${daysLeft} Days Remaining</div>
-          `;
+            <div style="margin-top:12px; font-size:22px; font-weight:800; color:var(--warning);">${daysLeft} Days Remaining</div>`;
         } else if (mod.type === 'tasks') {
           const listHtml = (mod.data.items || []).map((t, i) => `
             <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid var(--border);">
@@ -1102,8 +1731,7 @@
                 <span>${t.text}</span>
               </label>
               <button class="btn btn-sm" style="color:#fca5a5;" onclick="delModTask('${mod.id}', ${i})">✕</button>
-            </div>
-          `).join('');
+            </div>`).join('');
           card.innerHTML = `
             <div class="card-header">
               <span class="card-title">✅ Study Task Board</span>
@@ -1113,8 +1741,7 @@
               <input id="task-in-${mod.id}" class="g-input" placeholder="Add study task..." />
               <button class="btn btn-primary btn-sm" onclick="addModTask('${mod.id}')">Add</button>
             </div>
-            <div>${listHtml || '<span style="font-size:12px;color:var(--text-dim);">No tasks yet.</span>'}</div>
-          `;
+            <div>${listHtml || '<span style="font-size:12px;color:var(--text-dim);">No tasks yet.</span>'}</div>`;
         } else if (mod.type === 'gradeCalc') {
           card.innerHTML = `
             <div class="card-header">
@@ -1125,34 +1752,70 @@
               <input id="gc-cur-${mod.id}" type="number" class="g-input" placeholder="Last Mark (%)" />
               <input id="gc-tar-${mod.id}" type="number" class="g-input" value="85" placeholder="Target A+ (%)" />
             </div>
-            <button class="btn btn-secondary btn-sm w-full" style="margin-top:8px;" onclick="calcGradeTarget('${mod.id}')">Calculate Required Improvement</button>
-            <div id="gc-res-${mod.id}" style="margin-top:10px; font-size:13px; color:var(--accent-2);"></div>
-          `;
+            <button class="btn btn-secondary btn-sm w-full" style="margin-top:8px;" onclick="calcGradeTarget('${mod.id}')">Calculate Gap</button>
+            <div id="gc-res-${mod.id}" style="margin-top:10px; font-size:13px; color:var(--accent-2);"></div>`;
+        } else if (mod.type === 'flashcards') {
+          const cards = mod.data.cards || [];
+          const cur = cards[mod.data.idx || 0];
+          card.innerHTML = `
+            <div class="card-header">
+              <span class="card-title">🃏 Active Recall Flashcards (${cards.length})</span>
+              <button class="btn btn-danger btn-sm" onclick="removeModule('${mod.id}')">Remove</button>
+            </div>
+            <div style="display:flex; gap:6px; margin-bottom:10px;">
+              <input id="fc-q-${mod.id}" class="g-input" placeholder="Question" />
+              <input id="fc-a-${mod.id}" class="g-input" placeholder="Answer" />
+              <button class="btn btn-primary btn-sm" onclick="addFlashcard('${mod.id}')">+</button>
+            </div>
+            ${cur ? `
+              <div onclick="flipFlashcard('${mod.id}')" style="cursor:pointer; padding:18px; border-radius:12px; background:#080d1a; border:1px solid var(--accent); text-align:center; min-height:84px; display:grid; place-items:center;">
+                <strong>${mod.data.flipped ? '💡 ' + cur.a : '❓ ' + cur.q}</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-top:8px;">
+                <button class="btn btn-secondary btn-sm" onclick="flipFlashcard('${mod.id}')">Flip Card</button>
+                <button class="btn btn-primary btn-sm" onclick="nextFlashcard('${mod.id}')">Next →</button>
+              </div>
+            ` : '<div style="font-size:12px; color:var(--text-dim);">Add Q&A pairs above to quiz yourself.</div>'}`;
         } else if (mod.type === 'formulas') {
           const cardsHtml = (mod.data.cards || []).map(c =>
-            `<div style="background:#090e1a; padding:8px 10px; border-radius:8px; margin-top:6px; font-size:13px;"><strong>${c.k}:</strong> ${c.v}</div>`
+            `<div style="background:#080d1a; padding:8px 10px; border-radius:8px; margin-top:6px; font-size:13px;"><strong>${c.k}:</strong> ${c.v}</div>`
           ).join('');
           card.innerHTML = `
             <div class="card-header">
-              <span class="card-title">🧪 Formula &amp; Key Concept Card</span>
+              <span class="card-title">🧪 Formula &amp; Concept Card</span>
               <button class="btn btn-danger btn-sm" onclick="removeModule('${mod.id}')">Remove</button>
             </div>
             <div style="display:flex; gap:6px;">
-              <input id="fk-${mod.id}" class="g-input" placeholder="Term / Formula Name" />
-              <input id="fv-${mod.id}" class="g-input" placeholder="Equation / Definition" />
+              <input id="fk-${mod.id}" class="g-input" placeholder="Formula Name" />
+              <input id="fv-${mod.id}" class="g-input" placeholder="Equation" />
               <button class="btn btn-primary btn-sm" onclick="addFormulaCard('${mod.id}')">+</button>
             </div>
-            ${cardsHtml}
-          `;
-        } else if (mod.type === 'scratchpad') {
+            ${cardsHtml}`;
+        } else if (mod.type === 'streak') {
           card.innerHTML = `
             <div class="card-header">
-              <span class="card-title">🗒️ Quick Study Scratchpad</span>
+              <span class="card-title">🔥 Daily Study Streak</span>
               <button class="btn btn-danger btn-sm" onclick="removeModule('${mod.id}')">Remove</button>
             </div>
-            <textarea class="g-textarea" rows="5" placeholder="Write quick notes, formulas, or reminders..."
-              oninput="updateModData('${mod.id}', 'text', this.value)">${mod.data.text || ''}</textarea>
-          `;
+            <div style="text-align:center; padding:10px 0;">
+              <div style="font-size:32px; font-weight:900; color:var(--warning);">${mod.data.days || 1} Day(s)</div>
+              <button class="btn btn-success btn-sm" style="margin-top:8px;" onclick="checkInStreak('${mod.id}')">Check-In Today (+20 XP)</button>
+            </div>`;
+        } else if (mod.type === 'timetable') {
+          const rows = (mod.data.slots || []).map(s =>
+            `<div style="padding:6px 8px; background:#080d1a; border-radius:8px; margin-top:6px; font-size:12.5px;">⏰ <strong>${s.t}</strong> — ${s.s}</div>`
+          ).join('');
+          card.innerHTML = `
+            <div class="card-header">
+              <span class="card-title">🗓️ Quick Study Timetable</span>
+              <button class="btn btn-danger btn-sm" onclick="removeModule('${mod.id}')">Remove</button>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <input id="tt-t-${mod.id}" class="g-input" placeholder="Time (e.g. 7:00 PM)" />
+              <input id="tt-s-${mod.id}" class="g-input" placeholder="Subject" />
+              <button class="btn btn-primary btn-sm" onclick="addTimetableSlot('${mod.id}')">+</button>
+            </div>
+            ${rows}`;
         } else if (mod.type === 'unitConv') {
           card.innerHTML = `
             <div class="card-header">
@@ -1168,8 +1831,15 @@
                 <option value="j_cal">Joules → Calories</option>
               </select>
             </div>
-            <div id="uc-out-${mod.id}" style="margin-top:10px; font-weight:700; color:var(--success);">1 Knots = 1.852 km/h</div>
-          `;
+            <div id="uc-out-${mod.id}" style="margin-top:10px; font-weight:700; color:var(--success);">1 Knots = 1.852 km/h</div>`;
+        } else if (mod.type === 'scratchpad') {
+          card.innerHTML = `
+            <div class="card-header">
+              <span class="card-title">🗒️ Quick Study Scratchpad</span>
+              <button class="btn btn-danger btn-sm" onclick="removeModule('${mod.id}')">Remove</button>
+            </div>
+            <textarea class="g-textarea" rows="5" placeholder="Write quick notes, formulas, or reminders..."
+              oninput="updateModData('${mod.id}', 'text', this.value)">${mod.data.text || ''}</textarea>`;
         }
 
         grid.appendChild(card);
@@ -1192,17 +1862,11 @@
         if (el) el.textContent = `${m}:${s}`;
       }, 1000);
     }
-    function completePomoSession(id) {
-      addXP(30);
-      alert('Focus Session Completed! +30 XP added to your progress.');
-    }
+    function completePomoSession() { addXP(30); alert('Focus Session Completed! +30 XP added.'); }
     function addModTask(id) {
       const inp = document.getElementById('task-in-' + id);
       const m = state.modules.find(x => x.id === id);
-      if (m && inp.value.trim()) {
-        m.data.items.push({ text: inp.value.trim(), done: false });
-        saveState(); renderModules();
-      }
+      if (m && inp.value.trim()) { m.data.items.push({ text: inp.value.trim(), done: false }); saveState(); renderModules(); }
     }
     function toggleModTask(id, idx) {
       const m = state.modules.find(x => x.id === id);
@@ -1221,7 +1885,26 @@
       const tar = parseFloat(document.getElementById('gc-tar-' + id).value) || 85;
       const gap = Math.max(0, tar - cur);
       document.getElementById('gc-res-' + id).textContent =
-        gap === 0 ? 'You have already reached your A+ target!' : `You need +${gap.toFixed(1)}% improvement (${Math.ceil(gap / 4)} focused practice papers).`;
+        gap === 0 ? 'You have already reached your A+ target!' : `You need +${gap.toFixed(1)}% improvement (${Math.ceil(gap / 4)} practice papers).`;
+    }
+    function addFlashcard(id) {
+      const q = document.getElementById('fc-q-' + id).value.trim();
+      const a = document.getElementById('fc-a-' + id).value.trim();
+      const m = state.modules.find(x => x.id === id);
+      if (m && q && a) { m.data.cards.push({ q, a }); addXP(10); renderModules(); }
+    }
+    function flipFlashcard(id) {
+      const m = state.modules.find(x => x.id === id);
+      if (m) { m.data.flipped = !m.data.flipped; renderModules(); }
+    }
+    function nextFlashcard(id) {
+      const m = state.modules.find(x => x.id === id);
+      if (m && m.data.cards.length) {
+        m.data.idx = ((m.data.idx || 0) + 1) % m.data.cards.length;
+        m.data.flipped = false;
+        addXP(5);
+        renderModules();
+      }
     }
     function addFormulaCard(id) {
       const k = document.getElementById('fk-' + id).value.trim();
@@ -1229,20 +1912,29 @@
       const m = state.modules.find(x => x.id === id);
       if (m && k && v) { m.data.cards.push({ k, v }); addXP(10); renderModules(); }
     }
+    function checkInStreak(id) {
+      const m = state.modules.find(x => x.id === id);
+      if (m) { m.data.days = (m.data.days || 1) + 1; addXP(20); renderModules(); }
+    }
+    function addTimetableSlot(id) {
+      const t = document.getElementById('tt-t-' + id).value.trim();
+      const s = document.getElementById('tt-s-' + id).value.trim();
+      const m = state.modules.find(x => x.id === id);
+      if (m && t && s) { m.data.slots.push({ t, s }); saveState(); renderModules(); }
+    }
     function runUnitConv(id) {
       const v = parseFloat(document.getElementById('uc-v-' + id).value) || 0;
       const mode = document.getElementById('uc-m-' + id).value;
-      const out = document.getElementById('uc-out-' + id);
       const map = {
         knots_kmh: `${v} Knots = ${(v * 1.852).toFixed(3)} km/h`,
         nm_km: `${v} NM = ${(v * 1.852).toFixed(3)} km`,
         c_k: `${v} °C = ${(v + 273.15).toFixed(2)} K`,
         j_cal: `${v} J = ${(v / 4.184).toFixed(3)} cal`
       };
-      out.textContent = map[mode];
+      document.getElementById('uc-out-' + id).textContent = map[mode];
     }
 
-    /* ================= 4. UNLIMITED PDF NOTES UPLOAD & AI Q&A ================= */
+    /* ================= 5. UNLIMITED PDF NOTES UPLOAD & AI Q&A ================= */
     async function handlePDFUploads(event) {
       const files = Array.from(event.target.files || []);
       if (!files.length) return;
@@ -1273,11 +1965,11 @@
         state.pdfs.push({
           id: 'pdf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           name: file.name,
-          text: cleanText || '(Scanned PDF indexed — ready for topic study)',
+          text: cleanText || '(PDF indexed for topic study)',
           wordCount,
           date: new Date().toLocaleDateString()
         });
-        addXP(40);
+        addXP(40, file.name);
       }
 
       status.textContent = `✓ Successfully indexed ${files.length} file(s)!`;
@@ -1304,7 +1996,7 @@
       document.getElementById('manual-note-title').value = '';
       document.getElementById('manual-note-text').value = '';
       toggleManualNoteBox();
-      addXP(30);
+      addXP(30, title);
       renderPDFLibrary();
     }
 
@@ -1345,7 +2037,6 @@
       const chat = document.getElementById('ai-chat-box');
       chat.innerHTML += `<div class="msg user">${q}</div>`;
 
-      // Grounded retrieval across all uploaded PDFs
       const keywords = q.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(w => w.length > 2);
       let matches = [];
 
@@ -1369,15 +2060,15 @@
           top.map((m, i) => `${i + 1}. ${m.sent}`).join('\n\n');
       } else {
         const sample = state.pdfs[0].text.slice(0, 260);
-        reply = `I searched ${state.pdfs.length} uploaded document(s) for "${q}". Here is the closest context from "${state.pdfs[0].name}":\n\n"${sample}..."\n\nTip: Try asking with specific keywords from your PDF lesson.`;
+        reply = `I searched ${state.pdfs.length} uploaded document(s) for "${q}". Closest context from "${state.pdfs[0].name}":\n\n"${sample}..."`;
       }
 
       chat.innerHTML += `<div class="msg ai">${reply}</div>`;
       chat.scrollTop = chat.scrollHeight;
-      addXP(15);
+      addXP(15, q);
     }
 
-    /* ================= 5. YOUTUBE VIDEO HUB (20-30+ VIDEOS) ================= */
+    /* ================= 6. YOUTUBE VIDEO HUB (20-30+ VIDEOS) ================= */
     function extractYouTubeID(url) {
       const reg = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
       const m = url.match(reg);
@@ -1398,7 +2089,7 @@
       });
       document.getElementById('yt-single-url').value = '';
       document.getElementById('yt-single-title').value = '';
-      addXP(20);
+      addXP(20, title);
       renderYouTubeGrid();
     }
 
@@ -1421,7 +2112,7 @@
       });
 
       if (!added) {
-        alert('No valid YouTube links found. Paste links like https://youtu.be/... or https://www.youtube.com/watch?v=...');
+        alert('No valid YouTube links found.');
         return;
       }
       document.getElementById('yt-bulk-urls').value = '';
@@ -1436,7 +2127,7 @@
       document.getElementById('yt-iframe').src = `https://www.youtube.com/embed/${ytId}?autoplay=1`;
       wrap.style.display = 'block';
       wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      addXP(15);
+      addXP(15, title);
     }
 
     function closeYTPlayer() {
@@ -1470,18 +2161,17 @@
       `).join('');
     }
 
-    /* ================= 6. INSTANT AI ONLINE EXAM GENERATOR FROM LESSON NAME ================= */
+    /* ================= 7. INSTANT AI ONLINE EXAM GENERATOR ================= */
     function generateInstantAIExam() {
       const lesson = document.getElementById('exam-lesson-name').value.trim();
       if (!lesson) {
-        alert('Please enter a Lesson / Topic Name first!');
+        alert('Please enter a Subject / Lesson Name first!');
         return;
       }
       const count = parseInt(document.getElementById('exam-q-count').value, 10) || 10;
       const diff = document.getElementById('exam-difficulty').value;
       const instr = document.getElementById('exam-instructions').value.trim() || 'Standard structured & conceptual assessment';
 
-      // Extract relevant facts from uploaded PDFs matching the lesson name
       const lessonWords = lesson.toLowerCase().split(/\s+/).filter(w => w.length > 2);
       const pdfFacts = [];
       state.pdfs.forEach(p => {
@@ -1497,7 +2187,7 @@
         if (pdfFacts[i]) {
           const fact = pdfFacts[i].text;
           questions.push({
-            q: `[From ${pdfFacts[i].source}] Which statement accurately reflects the key principle of "${lesson}"?`,
+            q: `Q${i + 1}. [From ${pdfFacts[i].source}] Which statement accurately reflects "${lesson}"?`,
             options: [
               fact,
               `The opposite behavior occurs independently of ${lesson} conditions.`,
@@ -1519,9 +2209,9 @@
               answer: 0
             },
             {
-              q: `When solving an exam problem on "${lesson}" (${instr}), which step should be performed first?`,
+              q: `When solving an exam problem on "${lesson}" (${instr}), which step comes first?`,
               options: [
-                `Identify given quantities, definitions, and standard SI/subject units for ${lesson}`,
+                `Identify given quantities, definitions, and standard units for ${lesson}`,
                 `Skip directly to an unverified final estimate without showing laws`,
                 `Ignore boundary conditions and constraints of ${lesson}`,
                 `Substitute unrelated constants from a different chapter`
@@ -1539,9 +2229,9 @@
               answer: 0
             },
             {
-              q: `In a ${diff} evaluation of "${lesson}", how is experimental or theoretical accuracy verified?`,
+              q: `In a ${diff} evaluation of "${lesson}", how is accuracy verified?`,
               options: [
-                `By cross-checking units, conservation laws, and empirical observations of ${lesson}`,
+                `By cross-checking units, governing laws, and observations of ${lesson}`,
                 `By assuming zero error without checking calculations`,
                 `By omitting control variables during analysis`,
                 `By relying solely on guesswork`
@@ -1550,7 +2240,6 @@
             }
           ];
           const tpl = templates[i % templates.length];
-          // Shuffle options deterministically while tracking answer
           const correctText = tpl.options[tpl.answer];
           const shuffled = [...tpl.options].sort(() => Math.random() - 0.5);
           questions.push({
@@ -1593,7 +2282,7 @@
             <span class="badge">${activeExam.questions.length} Questions</span>
           </div>
           ${activeExam.questions.map((item, qIdx) => `
-            <div class="exam-q-card" id="eq-${qIdx}">
+            <div class="exam-q-card">
               <div style="font-weight:600; margin-bottom:8px;">${item.q}</div>
               ${item.options.map((opt, oIdx) => `
                 <label class="opt-label" id="opt-${qIdx}-${oIdx}">
@@ -1629,19 +2318,31 @@
 
       const pct = Math.round((correct / activeExam.questions.length) * 100);
       state.examsCompleted++;
-      addXP(pct >= 50 ? 60 : 25);
+
+      // Record exam score into matching Subject (or create/update primary subject)
+      let targetSubj = state.subjects.find(s =>
+        activeExam.lesson.toLowerCase().includes(s.name.toLowerCase()) ||
+        s.name.toLowerCase().includes(activeExam.lesson.toLowerCase())
+      );
+      if (!targetSubj && state.subjects.length) targetSubj = state.subjects[0];
+      if (targetSubj) {
+        targetSubj.examScores = targetSubj.examScores || [];
+        targetSubj.examScores.push(pct);
+      }
+
+      addXP(pct >= 50 ? 60 : 25, activeExam.lesson);
 
       document.getElementById('exam-result-box').innerHTML = `
         <div style="padding:16px; border-radius:12px; background:rgba(16,185,129,0.12); border:1px solid var(--success);">
           <h4 style="font-size:17px;">Exam Result: ${correct} / ${activeExam.questions.length} (${pct}%)</h4>
           <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">
-            ${pct >= 75 ? 'Excellent A+ level performance! Progress bar updated.' : 'Review the highlighted green answers above and try another generated quiz!'}
+            Your score has been recorded into your Student Profile &amp; Subject Marks!
           </p>
         </div>
       `;
     }
 
-    /* ================= 7. CUSTOM FAVICON & FUTURE HTML UPDATE LOADER ================= */
+    /* ================= 8. CUSTOM FAVICON & FUTURE HTML UPDATE LOADER ================= */
     function updateCustomFavicon(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -1681,7 +2382,6 @@
       if (!patchHTML) return;
       const target = document.getElementById('injected-html-updates');
       target.innerHTML = patchHTML;
-      // Execute any <script> tags inside the uploaded HTML update
       target.querySelectorAll('script').forEach(oldScript => {
         const newScript = document.createElement('script');
         newScript.textContent = oldScript.textContent;
@@ -1695,7 +2395,7 @@
     }
 
     function factoryResetApp() {
-      if (confirm('Are you sure you want to reset all student data, PDFs, and videos?')) {
+      if (confirm('Reset all student data, marks, PDFs, and videos?')) {
         localStorage.removeItem(STORAGE_KEY);
         localStorage.removeItem(PATCH_KEY);
         location.reload();
@@ -1704,6 +2404,7 @@
 
     /* ================= BOOT ================= */
     loadState();
+    applyLanguage();
     if (state.user && state.user.verified) {
       enterLMS();
     }
