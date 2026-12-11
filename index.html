@@ -1,144 +1,163 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ScholarPulse Ultra LMS — AI Study, Profile &amp; Focus Studio</title>
-  <!-- Custom Graduation Cap & Crest Favicon -->
-  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 14L8 25l24 11 20-9.17V40h4V25L32 14zm0 26.5L16 33.2V42c0 4.42 7.16 8 16 8s16-3.58 16-8v-8.8l-16 7.3z' fill='%23ffffff'/%3E%3C/svg%3E" />
-  <!-- PDF.js for client-side PDF text extraction -->
+  <title>ScholarPulse (Note.lk Edition) — Created by Sasiru Dineth</title>
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 14L8 25l24 11 20-9.17V40h4V25L32 14zm0 26.5L16 33.2V42c0 4.42 7.16 8 16 8s16-3.58 16-8v-8.8l-16 7.3z' fill='%23ffffff'/%3E%3C/svg%3E" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
-    :root {
-      --bg-void: #050811;
-      --bg-surface: #0c1222;
-      --bg-elevated: #131c33;
-      --bg-card: #0f172a;
-      --border: rgba(148, 163, 184, 0.14);
-      --border-glow: rgba(99, 102, 241, 0.45);
+    :root, [data-theme="dark"] {
+      --bg-void: #060a14;
+      --bg-surface: #0d1424;
+      --bg-elevated: #131d33;
+      --bg-card: rgba(15, 23, 42, 0.88);
+      --bg-input: #080d1a;
+      --border: rgba(148, 163, 184, 0.16);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --text-dim: #64748b;
-      --accent: #6366f1;
-      --accent-2: #06b6d4;
+      --accent: #3b82f6;
+      --accent-2: #38bdf8;
       --accent-3: #a855f7;
       --success: #10b981;
       --warning: #f59e0b;
       --danger: #ef4444;
-      --radius: 16px;
-      --sidebar-w: 280px;
+      --watermark-stroke: rgba(148, 163, 184, 0.08);
+      --watermark-fill: rgba(59, 130, 246, 0.035);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.36);
+    }
+
+    [data-theme="light"] {
+      --bg-void: #f4f7fb;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f1f5f9;
+      --bg-card: rgba(255, 255, 255, 0.92);
+      --bg-input: #f8fafc;
+      --border: rgba(15, 23, 42, 0.12);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --accent: #2563eb;
+      --accent-2: #0284c7;
+      --accent-3: #7c3aed;
+      --success: #059669;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --watermark-stroke: rgba(37, 99, 235, 0.085);
+      --watermark-fill: rgba(14, 165, 233, 0.045);
+      --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.07);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Inter', 'Noto Sans Sinhala', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(99, 102, 241, 0.12), transparent 36%),
-        radial-gradient(circle at 88% 85%, rgba(6, 182, 212, 0.1), transparent 38%),
-        var(--bg-void);
+      background-color: var(--bg-void);
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
       line-height: 1.55;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: var(--bg-void); }
-    ::-webkit-scrollbar-thumb { background: #263354; border-radius: 99px; }
+    /* FAINT BACKGROUND STUDYING STUDENT ILLUSTRATION */
+    #study-bg-watermark {
+      position: fixed;
+      right: -30px;
+      bottom: -20px;
+      width: min(560px, 68vw);
+      height: auto;
+      pointer-events: none;
+      z-index: 0;
+      user-select: none;
+    }
 
-    /* ================= INTERACTIVE CLICK RIPPLE & PARTICLE SPARKS ================= */
-    .click-ripple {
+    /* SLOW CALM AURORA CLICK BLOOM EFFECT */
+    .slow-bloom-ring {
       position: fixed;
       border-radius: 50%;
       pointer-events: none;
       z-index: 99999;
-      transform: translate(-50%, -50%) scale(0);
-      border: 2px solid var(--accent-2);
-      box-shadow: 0 0 18px rgba(6, 182, 212, 0.7), inset 0 0 10px rgba(168, 85, 247, 0.45);
-      animation: rippleWave 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transform: translate(-50%, -50%) scale(0.2);
+      border: 1.5px solid var(--accent-2);
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.14), transparent 70%);
+      animation: slowBloomExpand 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    @keyframes rippleWave {
-      0% { width: 8px; height: 8px; opacity: 0.95; transform: translate(-50%, -50%) scale(0.4); }
-      100% { width: 92px; height: 92px; opacity: 0; transform: translate(-50%, -50%) scale(1.25); }
+    @keyframes slowBloomExpand {
+      0% { width: 10px; height: 10px; opacity: 0.75; transform: translate(-50%, -50%) scale(0.25); }
+      100% { width: 110px; height: 110px; opacity: 0; transform: translate(-50%, -50%) scale(1.15); }
     }
 
-    .click-spark {
+    .slow-petal-orb {
       position: fixed;
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       pointer-events: none;
       z-index: 99999;
-      animation: sparkFly 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: slowOrbDrift 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    @keyframes sparkFly {
-      0% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
-      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2); }
+    @keyframes slowOrbDrift {
+      0% { opacity: 0.85; transform: translate(-50%, -50%) scale(0.8); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.3); }
     }
 
-    /* ================= BUTTONS & INPUTS ================= */
+    /* BUTTONS & INPUTS */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      padding: 10px 16px;
+      padding: 10px 15px;
       border-radius: 11px;
       border: 1px solid transparent;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.18s ease;
       font-family: inherit;
     }
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #4f46e5);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
-      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.34);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
     }
-    .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
     .btn-cyber {
-      background: linear-gradient(135deg, #06b6d4, #6366f1);
+      background: linear-gradient(135deg, var(--accent-2), var(--accent-3));
       color: #fff;
-      box-shadow: 0 6px 20px rgba(6, 182, 212, 0.28);
     }
     .btn-secondary {
-      background: rgba(30, 41, 59, 0.72);
+      background: var(--bg-elevated);
       color: var(--text-main);
       border-color: var(--border);
     }
-    .btn-secondary:hover { background: rgba(51, 65, 85, 0.85); border-color: rgba(148, 163, 184, 0.3); }
-    .btn-success { background: var(--success); color: #042f1a; font-weight: 700; }
-    .btn-danger { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border-color: rgba(239, 68, 68, 0.32); }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .btn-success { background: var(--success); color: #fff; font-weight: 700; }
+    .btn-danger { background: rgba(239, 68, 68, 0.14); color: var(--danger); border-color: rgba(239, 68, 68, 0.3); }
     .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
     .w-full { width: 100%; }
 
     .g-input, .g-select, .g-textarea {
       width: 100%;
-      background: rgba(8, 13, 26, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 11px 13px;
+      padding: 10px 13px;
       color: var(--text-main);
       font-size: 13.5px;
       outline: none;
       font-family: inherit;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: border-color 0.2s;
     }
-    .g-input:focus, .g-select:focus, .g-textarea:focus {
-      border-color: var(--accent-2);
-      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.18);
-    }
+    .g-input:focus, .g-select:focus, .g-textarea:focus { border-color: var(--accent); }
 
-    /* ================= 1. GOOGLE-STYLE BLANK REGISTRATION & PHONE OTP GATE ================= */
+    /* 1. REGISTRATION & PHONE OTP GATE */
     #auth-gate {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.18), transparent 45%),
-        radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.15), transparent 45%),
-        #04070f;
+      background: var(--bg-void);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -148,21 +167,18 @@
     #auth-gate.hidden { display: none; }
 
     .google-auth-card {
+      position: relative;
+      z-index: 2;
       width: 100%;
       max-width: 470px;
-      background: rgba(15, 23, 42, 0.92);
+      background: var(--bg-card);
       backdrop-filter: blur(18px);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 24px;
-      padding: 34px 32px;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 30px;
+      box-shadow: var(--shadow-card);
     }
-    .g-top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 18px;
-    }
+    .g-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 18px; }
     .g-logo-row { display: flex; align-items: center; gap: 10px; }
     .g-crest {
       width: 38px;
@@ -174,54 +190,40 @@
       font-weight: 800;
       font-size: 18px;
       color: #fff;
-      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
     }
     .g-field { margin-bottom: 14px; }
-    .g-field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
+    .g-field label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; }
     .phone-row { display: grid; grid-template-columns: 110px 1fr; gap: 10px; }
 
     .sms-sim-box {
-      background: rgba(6, 182, 212, 0.1);
-      border: 1px dashed rgba(6, 182, 212, 0.5);
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px dashed var(--accent-2);
       border-radius: 12px;
       padding: 12px 14px;
       margin-bottom: 14px;
       font-size: 13px;
-      color: #cffafe;
     }
-    .otp-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 8px;
-      margin: 14px 0 18px;
-    }
+    .otp-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 14px 0 18px; }
     .otp-digit {
       width: 100%;
       height: 48px;
       text-align: center;
       font-size: 20px;
       font-weight: 800;
-      background: #070b16;
-      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      color: #fff;
+      color: var(--text-main);
     }
-    .otp-digit:focus { border-color: var(--accent-2); outline: none; box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2); }
+    .otp-digit:focus { border-color: var(--accent); outline: none; }
 
-    /* ================= 2. MAIN LMS SHELL & COLLAPSIBLE SIDEBAR ================= */
-    #app-shell { display: flex; min-height: 100vh; }
+    /* 2. MAIN LMS SHELL & SIDEBAR */
+    #app-shell { position: relative; z-index: 1; display: flex; min-height: 100vh; }
     #app-shell.hidden { display: none; }
 
     aside#sidebar {
-      width: var(--sidebar-w);
-      background: rgba(12, 18, 34, 0.94);
-      backdrop-filter: blur(14px);
+      width: 278px;
+      background: var(--bg-surface);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
@@ -245,18 +247,25 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 14px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
       margin-bottom: 12px;
     }
     .brand-title { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
+    .note-tag {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(37, 99, 235, 0.14);
+      color: var(--accent-2);
+      font-weight: 700;
+    }
 
-    /* SIDE PANEL LANGUAGE & QUICK CONTROLS */
     .side-lang-box {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(8, 13, 26, 0.85);
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 11px;
       padding: 8px 10px;
@@ -281,30 +290,32 @@
       text-align: left;
       transition: all 0.16s;
     }
-    .nav-btn:hover { background: rgba(255, 255, 255, 0.05); color: var(--text-main); }
+    .nav-btn:hover { background: rgba(37, 99, 235, 0.08); color: var(--text-main); }
     .nav-btn.active {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(6, 182, 212, 0.14));
-      border-color: rgba(99, 102, 241, 0.42);
-      color: #fff;
+      background: rgba(37, 99, 235, 0.14);
+      border-color: rgba(37, 99, 235, 0.35);
+      color: var(--accent);
     }
+    [data-theme="dark"] .nav-btn.active { color: #fff; }
+
     .badge {
       font-size: 11px;
       padding: 2px 8px;
       border-radius: 99px;
-      background: rgba(255, 255, 255, 0.09);
+      background: rgba(100, 116, 139, 0.16);
       color: var(--text-main);
+      font-weight: 700;
     }
 
     .student-pill {
       margin-top: 12px;
       padding: 12px;
-      background: rgba(8, 13, 26, 0.9);
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 13px;
       font-size: 12.5px;
     }
 
-    /* MAIN WORKSPACE */
     main#workspace {
       flex: 1;
       min-width: 0;
@@ -321,38 +332,27 @@
       gap: 12px;
       padding-bottom: 16px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
-    .topbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .topbar-left { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-    /* STUDY FOCUS & AURA PHONK MUSIC BAR */
     .music-studio-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 27, 75, 0.72));
-      border: 1px solid rgba(168, 85, 247, 0.32);
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
       border-radius: 15px;
       padding: 11px 16px;
       margin-bottom: 20px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--shadow-card);
     }
-    .eq-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 18px;
-      width: 24px;
-    }
-    .eq-bars span {
-      width: 4px;
-      height: 5px;
-      background: var(--accent-2);
-      border-radius: 2px;
-      transition: height 0.15s;
-    }
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 18px; width: 24px; }
+    .eq-bars span { width: 4px; height: 5px; background: var(--accent-2); border-radius: 2px; }
     .eq-bars.playing span:nth-child(1) { animation: eqBounce 0.45s infinite alternate; }
     .eq-bars.playing span:nth-child(2) { animation: eqBounce 0.32s infinite alternate 0.1s; background: var(--accent-3); }
     .eq-bars.playing span:nth-child(3) { animation: eqBounce 0.52s infinite alternate 0.2s; }
@@ -360,27 +360,15 @@
     @keyframes eqBounce { from { height: 4px; } to { height: 18px; } }
 
     .progress-widget {
-      min-width: 240px;
+      min-width: 245px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
       padding: 9px 14px;
       border-radius: 12px;
     }
-    .progress-track {
-      height: 7px;
-      background: #1e293b;
-      border-radius: 99px;
-      overflow: hidden;
-      margin-top: 5px;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
-      transition: width 0.4s ease;
-    }
+    .progress-track { height: 7px; background: rgba(100, 116, 139, 0.22); border-radius: 99px; overflow: hidden; margin-top: 5px; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.5s ease; }
 
-    /* TABS & CARDS */
     .tab-view { display: none; }
     .tab-view.active { display: block; animation: fadeIn 0.22s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
@@ -389,39 +377,53 @@
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
 
     .card {
-      background: rgba(15, 23, 42, 0.88);
+      background: var(--bg-card);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 16px;
       padding: 20px;
+      box-shadow: var(--shadow-card);
     }
-    .card-header {
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .card-title { font-size: 16px; font-weight: 700; }
+
+    .note-lk-banner {
       display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(14, 165, 233, 0.1));
+      border: 1px solid rgba(37, 99, 235, 0.3);
+      margin-bottom: 18px;
+    }
+    .unit-row {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      padding: 12px 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 9px;
     }
-    .card-title { font-size: 16px; font-weight: 700; }
 
-    /* ADD-ON WORKSPACE MODULES */
     .module-launcher {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 20px;
       padding: 14px;
-      background: rgba(99, 102, 241, 0.07);
-      border: 1px solid rgba(99, 102, 241, 0.24);
-      border-radius: var(--radius);
+      background: rgba(37, 99, 235, 0.06);
+      border: 1px solid rgba(37, 99, 235, 0.22);
+      border-radius: 16px;
     }
-    #active-modules-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 16px;
-    }
+    #active-modules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
 
-    /* STUDENT PROFILE & SUBJECT MARKS */
     .profile-hero {
       display: flex;
       flex-wrap: wrap;
@@ -430,15 +432,15 @@
       gap: 18px;
       padding: 22px;
       border-radius: 18px;
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.18), rgba(6, 182, 212, 0.12));
-      border: 1px solid rgba(99, 102, 241, 0.35);
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(14, 165, 233, 0.1));
+      border: 1px solid rgba(37, 99, 235, 0.32);
       margin-bottom: 18px;
     }
     .avatar-circle {
       width: 68px;
       height: 68px;
       border-radius: 20px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-3));
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       display: grid;
       place-items: center;
       font-size: 28px;
@@ -449,9 +451,9 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background: rgba(16, 185, 129, 0.18);
+      background: rgba(16, 185, 129, 0.16);
       border: 1px solid rgba(16, 185, 129, 0.45);
-      color: #6ee7b7;
+      color: var(--success);
       padding: 3px 10px;
       border-radius: 99px;
       font-size: 12px;
@@ -464,7 +466,7 @@
       justify-content: space-between;
       gap: 12px;
       padding: 13px 15px;
-      background: rgba(8, 13, 26, 0.85);
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 12px;
       margin-bottom: 10px;
@@ -474,19 +476,18 @@
       border-radius: 99px;
       font-weight: 800;
       font-size: 13px;
-      background: rgba(6, 182, 212, 0.18);
-      color: #67e8f9;
-      border: 1px solid rgba(6, 182, 212, 0.4);
+      background: rgba(37, 99, 235, 0.14);
+      color: var(--accent-2);
+      border: 1px solid rgba(37, 99, 235, 0.35);
     }
 
-    /* PDF NOTES & AI TUTOR */
     .pdf-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       padding: 10px 12px;
-      background: #080d1a;
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 10px;
       margin-bottom: 8px;
@@ -494,7 +495,7 @@
     .chat-box {
       height: 340px;
       overflow-y: auto;
-      background: #070b15;
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
@@ -503,110 +504,79 @@
       gap: 12px;
       margin-bottom: 12px;
     }
-    .msg {
-      max-width: 86%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      font-size: 13.5px;
-      white-space: pre-wrap;
-    }
+    .msg { max-width: 86%; padding: 11px 14px; border-radius: 12px; font-size: 13.5px; white-space: pre-wrap; }
     .msg.user { align-self: flex-end; background: var(--accent); color: #fff; }
-    .msg.ai { align-self: flex-start; background: #161f35; border: 1px solid var(--border); color: var(--text-main); }
+    .msg.ai { align-self: flex-start; background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-main); }
 
-    /* YOUTUBE HUB */
-    .yt-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
-      gap: 14px;
-      margin-top: 16px;
-    }
-    .yt-card {
-      background: #090e1c;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .yt-thumb { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #141c31; cursor: pointer; }
+    .yt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 14px; margin-top: 16px; }
+    .yt-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+    .yt-thumb { width: 100%; aspect-ratio: 16/9; object-fit: cover; cursor: pointer; }
     .yt-body { padding: 12px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
 
-    /* ONLINE EXAM */
-    .exam-q-card {
-      background: #090e1c;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    .opt-label {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      margin-top: 8px;
-      cursor: pointer;
-      font-size: 13.5px;
-    }
-    .opt-label:hover { background: rgba(99, 102, 241, 0.1); }
+    .exam-q-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+    .opt-label { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border); margin-top: 8px; cursor: pointer; font-size: 13.5px; }
+    .opt-label:hover { background: rgba(37, 99, 235, 0.08); }
     .opt-label.correct { border-color: var(--success); background: rgba(16, 185, 129, 0.16); }
     .opt-label.wrong { border-color: var(--danger); background: rgba(239, 68, 68, 0.16); }
 
-    /* DISCREET BOTTOM FUTURE HTML UPDATE LOADER */
     footer#system-patch-dock {
       margin-top: 48px;
       padding-top: 16px;
-      border-top: 1px solid rgba(148, 163, 184, 0.08);
+      border-top: 1px solid var(--border);
       color: var(--text-dim);
       font-size: 12px;
-    }
-    details.patch-drawer summary {
-      cursor: pointer;
-      user-select: none;
-      list-style: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      opacity: 0.5;
-      transition: opacity 0.2s;
-    }
-    details.patch-drawer summary:hover { opacity: 1; color: var(--text-muted); }
-    .patch-panel {
-      margin-top: 12px;
-      padding: 14px;
-      background: #080c17;
-      border: 1px solid var(--border);
-      border-radius: 12px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
+      flex-direction: column;
+      gap: 10px;
     }
-    #injected-html-updates { margin-top: 18px; }
+    .creator-credit-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; color: var(--text-muted); font-weight: 600; }
+    details.patch-drawer summary { cursor: pointer; user-select: none; list-style: none; display: inline-flex; align-items: center; gap: 6px; opacity: 0.55; transition: opacity 0.2s; }
+    details.patch-drawer summary:hover { opacity: 1; }
+    .patch-panel { margin-top: 10px; padding: 14px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
   </style>
 </head>
 <body>
 
-  <!-- ================= 1. GOOGLE-STYLE BLANK REGISTRATION & PHONE OTP VERIFICATION ================= -->
+  <!-- FAINT BACKGROUND STUDYING STUDENT ILLUSTRATION -->
+  <svg id="study-bg-watermark" viewBox="0 0 600 460" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="330" cy="230" r="190" fill="var(--watermark-fill)" />
+    <circle cx="330" cy="230" r="145" stroke="var(--watermark-stroke)" stroke-width="2" stroke-dasharray="8 8" />
+    <path d="M135 350 L135 205 L195 165" stroke="var(--watermark-stroke)" stroke-width="5" stroke-linecap="round" />
+    <path d="M175 155 L220 180 L195 198 L165 178 Z" fill="var(--watermark-fill)" stroke="var(--watermark-stroke)" stroke-width="3" />
+    <polygon points="180,190 265,345 140,345" fill="var(--watermark-fill)" />
+    <circle cx="330" cy="165" r="36" fill="var(--watermark-fill)" stroke="var(--watermark-stroke)" stroke-width="4" />
+    <path d="M292 165 C292 136, 368 136, 368 165" stroke="var(--watermark-stroke)" stroke-width="5" stroke-linecap="round" />
+    <rect x="284" y="154" width="10" height="24" rx="5" fill="var(--watermark-stroke)" />
+    <rect x="366" y="154" width="10" height="24" rx="5" fill="var(--watermark-stroke)" />
+    <path d="M262 345 C265 265, 295 222, 330 222 C365 222, 395 265, 398 345 Z" fill="var(--watermark-fill)" stroke="var(--watermark-stroke)" stroke-width="4" />
+    <path d="M215 345 Q265 325 310 345 Q355 325 405 345" stroke="var(--watermark-stroke)" stroke-width="4" fill="var(--watermark-fill)" />
+    <path d="M415 345 L445 275 L515 275 L485 345 Z" fill="var(--watermark-fill)" stroke="var(--watermark-stroke)" stroke-width="3.5" />
+    <line x1="90" y1="348" x2="540" y2="348" stroke="var(--watermark-stroke)" stroke-width="6" stroke-linecap="round" />
+    <text x="235" y="115" fill="var(--watermark-stroke)" font-size="22" font-weight="700">E = mc²</text>
+    <text x="415" y="135" fill="var(--watermark-stroke)" font-size="20" font-weight="700">∑ f(x)</text>
+    <text x="435" y="215" fill="var(--watermark-stroke)" font-size="18" font-weight="700">A+ Focus</text>
+  </svg>
+
+  <!-- 1. GOOGLE-STYLE BLANK REGISTRATION & PHONE OTP GATE -->
   <div id="auth-gate">
     <div class="google-auth-card">
       <div class="g-top-bar">
         <div class="g-logo-row">
           <div class="g-crest">S</div>
           <div>
-            <div style="font-weight:800; font-size:15px;">ScholarPulse Ultra</div>
-            <div style="font-size:11.5px; color:var(--text-muted);" data-i18n="authSub">Student Account &amp; Phone OTP</div>
+            <div style="font-weight:800; font-size:15px;">ScholarPulse <span class="note-tag">Note.lk</span></div>
+            <div style="font-size:11px; color:var(--text-muted);" data-i18n="authSub">Self-Study Hub • Created by Sasiru Dineth</div>
           </div>
         </div>
-        <button class="btn btn-secondary btn-sm" onclick="toggleLanguage()">🌐 <span class="lang-label">සිංහල</span></button>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-secondary btn-sm" onclick="toggleTheme()" title="Dark / White Mode">🌓</button>
+          <button class="btn btn-secondary btn-sm" onclick="toggleLanguage()">🌐 <span class="lang-label">සිංහල</span></button>
+        </div>
       </div>
 
-      <!-- STEP 1: BLANK STUDENT REGISTRATION FORM -->
       <div id="auth-step-1">
-        <h1 style="font-size:23px; font-weight:800; margin-bottom:5px;" data-i18n="regTitle">Create Student Account</h1>
-        <p style="color:var(--text-muted); font-size:13.5px; margin-bottom:20px;" data-i18n="regDesc">
+        <h1 style="font-size:22px; font-weight:800; margin-bottom:5px;" data-i18n="regTitle">Create Student Account</h1>
+        <p style="color:var(--text-muted); font-size:13px; margin-bottom:18px;" data-i18n="regDesc">
           Enter your own details below to register and verify your mobile number.
         </p>
 
@@ -622,7 +592,7 @@
 
         <div class="g-field">
           <label for="reg-subject" data-i18n="lblSubject">Primary Subject / Stream</label>
-          <input id="reg-subject" class="g-input" type="text" placeholder="e.g. Science, Mathematics, Maritime, IT..." autocomplete="off" />
+          <input id="reg-subject" class="g-input" type="text" placeholder="Enter your subject or grade..." autocomplete="off" />
         </div>
 
         <div class="g-field">
@@ -640,27 +610,26 @@
         </div>
 
         <details style="margin-bottom:14px; font-size:12px; color:var(--text-dim);">
-          <summary style="cursor:pointer;">Optional: Connect Real SMS Webhook URL (Twilio / Text.lk)</summary>
-          <input id="sms-webhook-url" class="g-input" style="margin-top:6px;" placeholder="https://your-sms-gateway.example.com/send-otp" />
+          <summary style="cursor:pointer;">Optional: Real SMS Gateway Webhook URL</summary>
+          <input id="sms-webhook-url" class="g-input" style="margin-top:6px;" placeholder="https://your-sms-api.example.com/send" />
         </details>
 
-        <div id="reg-error" style="color:#fca5a5; font-size:13px; margin-bottom:12px; display:none;"></div>
+        <div id="reg-error" style="color:var(--danger); font-size:13px; margin-bottom:12px; display:none;"></div>
 
         <button class="btn btn-primary w-full" onclick="sendPhoneOTP()" data-i18n="btnSendOtp">
           Send Phone Verification Code →
         </button>
       </div>
 
-      <!-- STEP 2: 6-DIGIT PHONE OTP VERIFICATION -->
       <div id="auth-step-2" style="display:none;">
         <h1 style="font-size:22px; font-weight:800; margin-bottom:5px;" data-i18n="otpTitle">Verify Phone Number</h1>
-        <p style="color:var(--text-muted); font-size:13.5px; margin-bottom:16px;" id="otp-sent-label">
+        <p style="color:var(--text-muted); font-size:13px; margin-bottom:16px;" id="otp-sent-label">
           Enter the 6-digit SMS code sent to your mobile.
         </p>
 
         <div class="sms-sim-box">
-          <strong>📲 SMS Verification Gateway:</strong> Code dispatched to your phone:
-          <span id="generated-otp-display" style="font-weight:800; font-size:16px; letter-spacing:2px; color:#fff;">------</span>
+          <strong>📲 SMS Verification Gateway:</strong> Code dispatched:
+          <span id="generated-otp-display" style="font-weight:800; font-size:16px; letter-spacing:2px; color:var(--accent);">------</span>
           <div style="margin-top:8px; display:flex; gap:8px;">
             <button type="button" class="btn btn-secondary btn-sm" onclick="autoFillOTP()">Auto-Fill Code</button>
             <button type="button" class="btn btn-secondary btn-sm" onclick="sendPhoneOTP(true)">Resend SMS</button>
@@ -676,32 +645,32 @@
           <input class="otp-digit" maxlength="1" inputmode="numeric" />
         </div>
 
-        <div id="otp-error" style="color:#fca5a5; font-size:13px; margin-bottom:12px; display:none;"></div>
+        <div id="otp-error" style="color:var(--danger); font-size:13px; margin-bottom:12px; display:none;"></div>
 
         <div style="display:flex; gap:10px;">
           <button class="btn btn-secondary" onclick="backToStep1()">← Back</button>
           <button class="btn btn-primary" style="flex:1;" onclick="verifyPhoneOTP()" data-i18n="btnVerify">
-            Verify &amp; Open Profile ✓
+            Verify &amp; Open Study Hub ✓
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ================= 2. MAIN LMS WORKSPACE ================= -->
+  <!-- 2. MAIN SELF-STUDY LMS WORKSPACE -->
   <div id="app-shell" class="hidden">
-
-    <!-- COLLAPSIBLE SIDEBAR PANEL -->
     <aside id="sidebar">
       <div class="brand-bar">
         <div class="brand-title">
           <div class="g-crest" style="width:32px; height:32px; font-size:15px;">S</div>
-          <span>ScholarPulse</span>
+          <div>
+            <span>ScholarPulse</span>
+            <span class="note-tag">Note.lk</span>
+          </div>
         </div>
         <button class="btn btn-secondary btn-sm" onclick="toggleSidebar()" title="Hide Panel ([)">✕</button>
       </div>
 
-      <!-- LANGUAGE SWITCHER INSIDE SIDE PANEL -->
       <div class="side-lang-box">
         <span style="color:var(--text-muted); font-weight:600;" data-i18n="langSideLabel">Language / භාෂාව</span>
         <button class="btn btn-cyber btn-sm" onclick="toggleLanguage()">
@@ -710,20 +679,24 @@
       </div>
 
       <nav class="nav-list">
-        <button class="nav-btn active" data-tab="tab-modules" onclick="switchTab('tab-modules', this)">
-          <span data-i18n="navModules">🧩 Add-On Workspace</span>
+        <button class="nav-btn active" data-tab="tab-syllabus" onclick="switchTab('tab-syllabus', this)">
+          <span data-i18n="navSyllabus">📖 Note.lk Self-Study Hub</span>
+          <span class="badge" id="badge-units">0</span>
+        </button>
+        <button class="nav-btn" data-tab="tab-modules" onclick="switchTab('tab-modules', this)">
+          <span data-i18n="navModules">🧩 Add-On Study Tools</span>
           <span class="badge" id="badge-modules">0</span>
         </button>
         <button class="nav-btn" data-tab="tab-profile" onclick="switchTab('tab-profile', this)">
           <span data-i18n="navProfile">🎓 Student Profile &amp; Marks</span>
-          <span class="badge" id="badge-profile-pct">0%</span>
+          <span class="badge" id="badge-profile-pct">0.0%</span>
         </button>
         <button class="nav-btn" data-tab="tab-notes" onclick="switchTab('tab-notes', this)">
           <span data-i18n="navNotes">📄 PDF Notes &amp; AI Q&amp;A</span>
           <span class="badge" id="badge-pdfs">0</span>
         </button>
         <button class="nav-btn" data-tab="tab-youtube" onclick="switchTab('tab-youtube', this)">
-          <span data-i18n="navYoutube">▶️ YouTube Hub (30+)</span>
+          <span data-i18n="navYoutube">▶️ YouTube Lessons (30+)</span>
           <span class="badge" id="badge-yt">0</span>
         </button>
         <button class="nav-btn" data-tab="tab-exam" onclick="switchTab('tab-exam', this)">
@@ -736,18 +709,17 @@
       </nav>
 
       <div class="student-pill">
-        <div style="font-weight:700; color:#fff;" id="side-student-name">Student</div>
+        <div style="font-weight:700;" id="side-student-name">Student</div>
         <div style="color:var(--accent-2); font-size:11.5px; margin-top:2px;" id="side-student-subject">Field</div>
-        <div style="color:#6ee7b7; font-size:11px; margin-top:3px;" id="side-student-phone">✓ Verified</div>
-        <button class="btn btn-danger btn-sm w-full" style="margin-top:10px;" onclick="logoutStudent()" data-i18n="btnLogout">
+        <div style="color:var(--success); font-size:11px; margin-top:3px;" id="side-student-phone">✓ Verified</div>
+        <div style="font-size:10.5px; color:var(--text-dim); margin-top:6px;">By Sasiru Dineth</div>
+        <button class="btn btn-danger btn-sm w-full" style="margin-top:8px;" onclick="logoutStudent()" data-i18n="btnLogout">
           Sign Out / Switch Account
         </button>
       </div>
     </aside>
 
-    <!-- MAIN WORKSPACE AREA -->
     <main id="workspace">
-      <!-- TOP HEADER BAR -->
       <header class="topbar">
         <div class="topbar-left">
           <button id="panel-toggle-btn" class="btn btn-secondary btn-sm" onclick="toggleSidebar()">
@@ -757,33 +729,38 @@
             🌐 <span class="lang-label">සිංහල</span>
           </button>
           <div>
-            <h2 id="header-greeting" style="font-size:18.5px; font-weight:800;">Welcome</h2>
-            <div style="font-size:12px; color:var(--text-muted);" id="header-subline">Active Study Session</div>
+            <h2 id="header-greeting" style="font-size:18px; font-weight:800;">Welcome</h2>
+            <div style="font-size:12px; color:var(--text-muted);" id="header-subline">Self-Study Workspace</div>
           </div>
         </div>
 
-        <div class="progress-widget">
-          <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
-            <span data-i18n="progLabel">Work-Driven Progress</span>
-            <span id="progress-pct-text" style="color:var(--accent-2);">0%</span>
-          </div>
-          <div class="progress-track">
-            <div id="progress-fill" class="progress-fill"></div>
-          </div>
-          <div style="font-size:11px; color:var(--text-dim); margin-top:4px;" id="progress-xp-label">
-            0 XP • Rises only from your real study work
+        <div class="topbar-right">
+          <button id="theme-toggle-btn" class="btn btn-secondary btn-sm" onclick="toggleTheme()" title="Switch Dark / White Mode">
+            ☀️ White Mode
+          </button>
+
+          <div class="progress-widget">
+            <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
+              <span data-i18n="progLabel">Earned Study Progress</span>
+              <span id="progress-pct-text" style="color:var(--accent-2);">0.0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <div style="font-size:10.5px; color:var(--text-dim); margin-top:4px;" id="progress-xp-label">
+              0 / 5,000 XP • Realistic slow-earn mastery scale
+            </div>
           </div>
         </div>
       </header>
 
-      <!-- ================= BUILT-IN STUDY FOCUS & AURA PHONK MUSIC BAR ================= -->
       <div class="music-studio-bar">
         <div style="display:flex; align-items:center; gap:12px;">
           <div id="eq-visualizer" class="eq-bars">
             <span></span><span></span><span></span><span></span>
           </div>
           <div>
-            <div style="font-size:13px; font-weight:800; color:#fff;" data-i18n="musicTitle">
+            <div style="font-size:13px; font-weight:800;" data-i18n="musicTitle">
               🎧 Study Focus &amp; Aura Phonk Studio
             </div>
             <div id="music-now-playing" style="font-size:11.5px; color:var(--accent-2);">
@@ -809,18 +786,56 @@
 
           <button id="music-play-btn" class="btn btn-cyber btn-sm" onclick="toggleMusicPlay()">▶ Play</button>
           <button class="btn btn-secondary btn-sm" onclick="stopMusic()">⏹ Stop</button>
-          <input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.45" style="width:80px;" oninput="updateMusicVolume(this.value)" title="Volume" />
+          <input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.45" style="width:78px;" oninput="updateMusicVolume(this.value)" title="Volume" />
         </div>
       </div>
 
-      <!-- ================= TAB 1: ADD-ON WORKSPACE MODULES (10+ LIVE TOOLS) ================= -->
-      <section id="tab-modules" class="tab-view active">
+      <!-- TAB 1: NOTE.LK SELF-STUDY SYLLABUS -->
+      <section id="tab-syllabus" class="tab-view active">
+        <div class="note-lk-banner">
+          <div>
+            <h3 style="font-size:18px; font-weight:800;" data-i18n="noteLkTitle">📖 Note.lk Style Self-Study Syllabus &amp; Unit Tracker</h3>
+            <p style="font-size:13px; color:var(--text-muted);">
+              Built for independent self-studying students — add chapters, write short note summaries, and mark units mastered.
+            </p>
+          </div>
+          <span class="note-tag" style="font-size:12px; padding:5px 12px;">✨ Created by Sasiru Dineth</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">➕ Add Study Lesson / Chapter Unit</h3></div>
+            <div class="g-field">
+              <label>Subject Name</label>
+              <input id="unit-subj-input" class="g-input" placeholder="e.g. Science, Mathematics, History..." />
+            </div>
+            <div class="g-field">
+              <label>Unit / Lesson Title</label>
+              <input id="unit-title-input" class="g-input" placeholder="e.g. Unit 01 - Chemical Bonding" />
+            </div>
+            <div class="g-field">
+              <label>Short Note / Key Points (Note.lk Quick Card)</label>
+              <textarea id="unit-summary-input" class="g-textarea" rows="3" placeholder="Write key points or formulas for self-study..."></textarea>
+            </div>
+            <button class="btn btn-primary w-full" onclick="addStudyUnit()">+ Add Lesson Unit to My Syllabus</button>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">📚 My Self-Study Syllabus Units</h3>
+              <span class="badge" id="mastered-units-badge">0 / 0 Mastered</span>
+            </div>
+            <div id="syllabus-units-list" style="max-height:420px; overflow-y:auto;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: ADD-ON MODULES -->
+      <section id="tab-modules" class="tab-view">
         <div class="card-header">
           <div>
-            <h3 style="font-size:18px; font-weight:800;" data-i18n="modHeading">Modular Study Workspace</h3>
-            <p style="font-size:13px; color:var(--text-muted);" data-i18n="modSub">
-              Click any tool below to add live interactive modules onto your dashboard.
-            </p>
+            <h3 style="font-size:18px; font-weight:800;" data-i18n="modHeading">Modular Self-Study Workspace</h3>
+            <p style="font-size:13px; color:var(--text-muted);" data-i18n="modSub">Click any tool below to add live interactive modules onto your dashboard.</p>
           </div>
         </div>
 
@@ -843,7 +858,7 @@
         </div>
       </section>
 
-      <!-- ================= TAB 2: STUDENT PROFILE, PERCENTAGE & SUBJECT MARKS ================= -->
+      <!-- TAB 3: STUDENT PROFILE & SUBJECT MARKS -->
       <section id="tab-profile" class="tab-view">
         <div class="profile-hero">
           <div style="display:flex; align-items:center; gap:16px;">
@@ -859,17 +874,17 @@
           </div>
 
           <div style="display:flex; gap:14px; flex-wrap:wrap;">
-            <div class="card" style="padding:14px 18px; text-align:center; min-width:130px;">
-              <div style="font-size:11.5px; color:var(--text-muted);">Overall Progress</div>
-              <div id="prof-big-pct" style="font-size:26px; font-weight:900; color:var(--accent-2);">0%</div>
+            <div class="card" style="padding:14px 18px; text-align:center; min-width:135px;">
+              <div style="font-size:11.5px; color:var(--text-muted);">Earned Progress</div>
+              <div id="prof-big-pct" style="font-size:25px; font-weight:900; color:var(--accent-2);">0.0%</div>
             </div>
-            <div class="card" style="padding:14px 18px; text-align:center; min-width:130px;">
-              <div style="font-size:11.5px; color:var(--text-muted);">Total Study XP</div>
-              <div id="prof-big-xp" style="font-size:26px; font-weight:900; color:var(--accent-3);">0</div>
+            <div class="card" style="padding:14px 18px; text-align:center; min-width:135px;">
+              <div style="font-size:11.5px; color:var(--text-muted);">Study XP (of 5,000)</div>
+              <div id="prof-big-xp" style="font-size:25px; font-weight:900; color:var(--accent-3);">0</div>
             </div>
-            <div class="card" style="padding:14px 18px; text-align:center; min-width:130px;">
+            <div class="card" style="padding:14px 18px; text-align:center; min-width:135px;">
               <div style="font-size:11.5px; color:var(--text-muted);">Average Mark</div>
-              <div id="prof-avg-mark" style="font-size:26px; font-weight:900; color:var(--success);">0%</div>
+              <div id="prof-avg-mark" style="font-size:25px; font-weight:900; color:var(--success);">0%</div>
             </div>
           </div>
         </div>
@@ -878,21 +893,18 @@
           <div class="card-header">
             <div>
               <h3 class="card-title" data-i18n="subjMarksTitle">📊 Subject-Wise Marks &amp; Performance Report</h3>
-              <p style="font-size:12.5px; color:var(--text-muted);">
-                Your marks automatically update based on your Online Exams, PDF Notes, Study Tasks, and Focus work. You can also add more subjects below.
-              </p>
+              <p style="font-size:12.5px; color:var(--text-muted);">Marks grow steadily as you complete Online Exams, master Syllabus Units, and study your PDFs.</p>
             </div>
             <div style="display:flex; gap:8px;">
               <input id="new-subject-input" class="g-input" style="width:190px; padding:7px 11px;" placeholder="Add Subject (e.g. Maths)" />
               <button class="btn btn-primary btn-sm" onclick="addStudentSubject()">+ Add Subject</button>
             </div>
           </div>
-
           <div id="subject-marks-list"></div>
         </div>
       </section>
 
-      <!-- ================= TAB 3: UNLIMITED PDF NOTES UPLOAD & AI Q&A ================= -->
+      <!-- TAB 4: PDF NOTES & AI Q&A -->
       <section id="tab-notes" class="tab-view">
         <div class="grid-2">
           <div class="card">
@@ -901,21 +913,18 @@
               <span class="badge" id="total-words-badge">0 words indexed</span>
             </div>
             <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">
-              Upload unlimited <strong>.pdf</strong>, <strong>.txt</strong>, or <strong>.md</strong> files. Your AI Tutor and Online Exam Generator read them directly.
+              Upload unlimited <strong>.pdf</strong>, <strong>.txt</strong>, or <strong>.md</strong> files. Your AI Tutor and Exam Generator read them directly.
             </p>
-
             <input id="pdf-file-input" type="file" accept=".pdf,.txt,.md,.csv" multiple style="display:none;" onchange="handlePDFUploads(event)" />
             <div style="display:flex; gap:10px; margin-bottom:14px;">
               <button class="btn btn-primary" onclick="document.getElementById('pdf-file-input').click()">+ Upload PDF Notes</button>
               <button class="btn btn-secondary" onclick="toggleManualNoteBox()">+ Paste Quick Note</button>
             </div>
-
-            <div id="manual-note-box" style="display:none; margin-bottom:14px; background:#080d1a; padding:12px; border-radius:10px; border:1px solid var(--border);">
+            <div id="manual-note-box" style="display:none; margin-bottom:14px; background:var(--bg-elevated); padding:12px; border-radius:10px; border:1px solid var(--border);">
               <input id="manual-note-title" class="g-input" placeholder="Lesson / Note Title" style="margin-bottom:8px;" />
               <textarea id="manual-note-text" class="g-textarea" rows="4" placeholder="Paste your lesson notes here..."></textarea>
               <button class="btn btn-success btn-sm" style="margin-top:8px;" onclick="saveManualNote()">Save Note to Library</button>
             </div>
-
             <div id="pdf-upload-status" style="font-size:12.5px; color:var(--accent-2); margin-bottom:10px;"></div>
             <div id="pdf-library-list" style="max-height:360px; overflow-y:auto;"></div>
           </div>
@@ -936,13 +945,13 @@
         </div>
       </section>
 
-      <!-- ================= TAB 4: YOUTUBE VIDEO HUB (20-30+ VIDEOS) ================= -->
+      <!-- TAB 5: YOUTUBE HUB -->
       <section id="tab-youtube" class="tab-view">
         <div class="card" style="margin-bottom:18px;">
           <div class="card-header">
             <div>
               <h3 class="card-title">▶️ YouTube Lesson Library (Add 20–30+ Videos Easily)</h3>
-              <p style="font-size:13px; color:var(--text-muted);">Add single YouTube links or paste 20–30+ YouTube URLs (one per line) to build your video library.</p>
+              <p style="font-size:13px; color:var(--text-muted);">Add single YouTube links or paste 20–30+ YouTube URLs (one per line).</p>
             </div>
             <span class="badge" id="yt-count-badge">0 Videos Saved</span>
           </div>
@@ -956,11 +965,10 @@
                 <button class="btn btn-primary" onclick="addSingleYouTube()">Add</button>
               </div>
             </div>
-
             <div>
-              <label style="font-size:12px; color:var(--text-muted); font-weight:600;">Bulk Upload (Paste 20–30+ YouTube Links, 1 per line)</label>
+              <label style="font-size:12px; color:var(--text-muted); font-weight:600;">Bulk Upload (20–30+ Links, 1 per line)</label>
               <div style="display:flex; gap:8px; margin-top:6px;">
-                <textarea id="yt-bulk-urls" class="g-textarea" rows="2" placeholder="Paste 20 to 30 YouTube links here, one link per line..."></textarea>
+                <textarea id="yt-bulk-urls" class="g-textarea" rows="2" placeholder="Paste 20 to 30 YouTube links here..."></textarea>
                 <button class="btn btn-success" onclick="bulkImportYouTube()">Import All</button>
               </div>
             </div>
@@ -968,7 +976,7 @@
 
           <div id="yt-player-wrap" style="display:none; margin-top:18px; background:#070b14; padding:14px; border-radius:12px; border:1px solid var(--border);">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-              <strong id="yt-now-playing">Now Playing</strong>
+              <strong id="yt-now-playing" style="color:#fff;">Now Playing</strong>
               <button class="btn btn-secondary btn-sm" onclick="closeYTPlayer()">Close Player</button>
             </div>
             <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:10px;">
@@ -976,24 +984,23 @@
             </div>
           </div>
         </div>
-
         <div id="yt-videos-grid" class="yt-grid"></div>
       </section>
 
-      <!-- ================= TAB 5: INSTANT AI ONLINE EXAM GENERATOR ================= -->
+      <!-- TAB 6: INSTANT AI ONLINE EXAM -->
       <section id="tab-exam" class="tab-view">
         <div class="card" style="margin-bottom:18px;">
           <div class="card-header">
             <div>
               <h3 class="card-title">📝 Instant AI Online Exam Generator</h3>
-              <p style="font-size:13px; color:var(--text-muted);">Type any lesson name &amp; instructions — your exam score directly boosts your Subject Marks!</p>
+              <p style="font-size:13px; color:var(--text-muted);">Type any lesson name &amp; instructions — your exam score directly updates your Subject Marks!</p>
             </div>
           </div>
 
           <div class="grid-3">
             <div>
               <label style="font-size:12px; color:var(--text-muted); font-weight:600;">Subject / Lesson Name *</label>
-              <input id="exam-lesson-name" class="g-input" style="margin-top:6px;" placeholder="e.g. Electrolysis, Trigonometry, Cell Division..." />
+              <input id="exam-lesson-name" class="g-input" style="margin-top:6px;" placeholder="e.g. Electrolysis, Trigonometry..." />
             </div>
             <div>
               <label style="font-size:12px; color:var(--text-muted); font-weight:600;">Questions &amp; Difficulty</label>
@@ -1013,7 +1020,7 @@
             </div>
             <div>
               <label style="font-size:12px; color:var(--text-muted); font-weight:600;">Custom Exam Instructions</label>
-              <input id="exam-instructions" class="g-input" style="margin-top:6px;" placeholder="e.g. Focus on definitions, formulas & past paper style" />
+              <input id="exam-instructions" class="g-input" style="margin-top:6px;" placeholder="e.g. Focus on definitions & formulas" />
             </div>
           </div>
 
@@ -1022,56 +1029,52 @@
             <span id="exam-timer-pill" class="badge" style="font-size:13px; padding:6px 12px; display:none;">⏱️ 00:00</span>
           </div>
         </div>
-
         <div id="exam-arena"></div>
       </section>
 
-      <!-- ================= TAB 6: CLICK EFFECTS, TAB ICON & SETTINGS ================= -->
+      <!-- TAB 7: SETTINGS -->
       <section id="tab-settings" class="tab-view">
         <div class="grid-3">
           <div class="card">
-            <h3 class="card-title" style="margin-bottom:10px;">✨ Anywhere Click Effect Style</h3>
-            <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">
-              Choose the visual animation that bursts whenever you click anywhere on the website.
-            </p>
+            <h3 class="card-title" style="margin-bottom:10px;">✨ Slow Click Animation Style</h3>
+            <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">Choose the calm, slow animation whenever you click anywhere.</p>
             <select id="click-effect-select" class="g-select" onchange="setClickEffectStyle(this.value)">
-              <option value="both">Neon Ripple + Particle Sparks (Default)</option>
-              <option value="ripple">Neon Shockwave Ripple Only</option>
-              <option value="sparks">Stardust Particle Sparks Only</option>
+              <option value="slow_bloom">Slow Aurora Bloom + Floating Orbs (Default)</option>
+              <option value="slow_ring">Slow Expanding Halo Only</option>
+              <option value="slow_orbs">Slow Floating Orbs Only</option>
               <option value="off">Off</option>
             </select>
           </div>
 
           <div class="card">
             <h3 class="card-title" style="margin-bottom:10px;">🖼️ Custom Browser Tab Icon</h3>
-            <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">
-              Upload any PNG, JPG, or SVG logo image for your browser tab icon.
-            </p>
+            <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">Upload any PNG, JPG, or SVG icon for your browser tab.</p>
             <input id="favicon-upload" type="file" accept="image/*" style="margin-bottom:10px;" onchange="updateCustomFavicon(event)" />
             <button class="btn btn-secondary btn-sm" onclick="resetDefaultFavicon()">Reset Default Crest</button>
           </div>
 
           <div class="card">
             <h3 class="card-title" style="margin-bottom:10px;">🔄 Account &amp; Data Reset</h3>
-            <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">
-              Clear all stored profile data, marks, PDFs, and videos to start fresh.
-            </p>
+            <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">Clear all stored profile data, marks, PDFs, and videos.</p>
             <button class="btn btn-danger btn-sm" onclick="factoryResetApp()">Reset All LMS Data</button>
           </div>
         </div>
       </section>
 
-      <!-- DYNAMIC INJECTED HTML UPDATE CONTAINER -->
       <div id="injected-html-updates"></div>
 
-      <!-- ================= DISCREET BOTTOM FUTURE HTML UPDATE LOADER ================= -->
       <footer id="system-patch-dock">
+        <div class="creator-credit-bar">
+          <span>🎓 ScholarPulse Self-Study Studio (Note.lk Edition) — Created by <strong>Sasiru Dineth</strong></span>
+          <span>Independent Self-Study Platform</span>
+        </div>
+
         <details class="patch-drawer">
-          <summary>⚙️ v3.0 • Future Model / HTML Patch</summary>
+          <summary>⚙️ v5.0 • Future Model / HTML Patch</summary>
           <div class="patch-panel">
             <div>
-              <strong style="color:var(--text-muted); display:block;">Upload Future HTML Update / Module</strong>
-              <span>Upload a newer <code>.html</code> update file and click Apply &amp; Refresh to upgrade your LMS without losing your notes or marks.</span>
+              <strong style="display:block;">Upload Future HTML Update / Module</strong>
+              <span>Upload a newer <code>.html</code> update file and click Apply &amp; Refresh to upgrade without losing your notes or marks.</span>
             </div>
             <input id="future-html-file" type="file" accept=".html,.htm" />
             <button class="btn btn-secondary btn-sm" onclick="applyFutureHTMLUpdate()">Upload &amp; Refresh Update</button>
@@ -1083,15 +1086,13 @@
   </div>
 
   <script>
-    /* ================= PDF.JS WORKER CONFIG ================= */
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
-    /* ================= BILINGUAL DICTIONARY (ENGLISH / සිංහල) ================= */
     const I18N = {
       en: {
-        authSub: 'Student Account & Phone OTP',
+        authSub: 'Self-Study Hub • Created by Sasiru Dineth',
         regTitle: 'Create Student Account',
         regDesc: 'Enter your own details below to register and verify your mobile number.',
         lblName: 'Student Full Name',
@@ -1100,25 +1101,27 @@
         lblPhone: 'Mobile Phone Number (SMS Verification)',
         btnSendOtp: 'Send Phone Verification Code →',
         otpTitle: 'Verify Phone Number',
-        btnVerify: 'Verify & Open Profile ✓',
+        btnVerify: 'Verify & Open Study Hub ✓',
         langSideLabel: 'Language / භාෂාව',
-        navModules: '🧩 Add-On Workspace',
+        navSyllabus: '📖 Note.lk Self-Study Hub',
+        navModules: '🧩 Add-On Study Tools',
         navProfile: '🎓 Student Profile & Marks',
         navNotes: '📄 PDF Notes & AI Q&A',
-        navYoutube: '▶️ YouTube Hub (30+)',
+        navYoutube: '▶️ YouTube Lessons (30+)',
         navExam: '📝 AI Online Exam',
         navSettings: '⚙️ Effects & Settings',
         btnLogout: 'Sign Out / Switch Account',
         btnHidePanel: 'Hide Panel',
         btnShowPanel: 'Show Panel',
-        progLabel: 'Work-Driven Progress',
+        progLabel: 'Earned Study Progress',
         musicTitle: '🎧 Study Focus & Aura Phonk Studio',
-        modHeading: 'Modular Study Workspace',
+        noteLkTitle: '📖 Note.lk Style Self-Study Syllabus & Unit Tracker',
+        modHeading: 'Modular Self-Study Workspace',
         modSub: 'Click any tool below to add live interactive modules onto your dashboard.',
         subjMarksTitle: '📊 Subject-Wise Marks & Performance Report'
       },
       si: {
-        authSub: 'ශිෂ්‍ය ගිණුම සහ දුරකථන සත්‍යාපනය',
+        authSub: 'ස්වයං අධ්‍යයන වේදිකාව • නිර්මාණය: සසිරු දිනෙත්',
         regTitle: 'ශිෂ්‍ය ගිණුම සාදන්න',
         regDesc: 'ලියාපදිංචි වීමට සහ ඔබගේ දුරකථන අංකය තහවුරු කිරීමට පහත විස්තර පුරවන්න.',
         lblName: 'ශිෂ්‍යයාගේ සම්පූර්ණ නම',
@@ -1127,9 +1130,10 @@
         lblPhone: 'ජංගම දුරකථන අංකය (SMS OTP සඳහා)',
         btnSendOtp: 'දුරකථනයට Verification Code යවන්න →',
         otpTitle: 'දුරකථන අංකය තහවුරු කරන්න',
-        btnVerify: 'තහවුරු කර Profile එකට යන්න ✓',
+        btnVerify: 'තහවුරු කර පාඩම් මැදිරියට යන්න ✓',
         langSideLabel: 'භාෂාව / Language',
-        navModules: '🧩 අමතර මෙවලම් (Modules)',
+        navSyllabus: '📖 Note.lk ස්වයං අධ්‍යයන පාඩම්',
+        navModules: '🧩 අමතර පාඩම් මෙවලම්',
         navProfile: '🎓 ශිෂ්‍ය Profile සහ ලකුණු',
         navNotes: '📄 PDF සටහන් සහ AI ගුරු',
         navYoutube: '▶️ YouTube පාඩම් (30+)',
@@ -1138,26 +1142,29 @@
         btnLogout: 'ගිණුමෙන් ඉවත් වන්න',
         btnHidePanel: 'පැනලය සඟවන්න',
         btnShowPanel: 'පැනලය පෙන්වන්න',
-        progLabel: 'වැඩ මත පදනම් වූ ප්‍රගතිය',
+        progLabel: 'සැබෑ අධ්‍යයන ප්‍රගතිය',
         musicTitle: '🎧 පාඩම් Focus සහ Aura Phonk සංගීතය',
+        noteLkTitle: '📖 Note.lk ආකාරයේ ස්වයං අධ්‍යයන පාඩම් සහ ඒකක සටහන්',
         modHeading: 'ඔබේ අධ්‍යයන වැඩබිම (Workspace)',
         modSub: 'පහත බට්න් ක්ලික් කර ඔබේ වැඩබිමට අලුත් මෙවලම් එකතු කරගන්න.',
         subjMarksTitle: '📊 විෂය අනුව ලැබුණු ලකුණු සහ ප්‍රගති වාර්තාව'
       }
     };
 
-    /* ================= STATE & STORAGE ================= */
-    const STORAGE_KEY = 'scholarpulse_ultra_v4';
-    const PATCH_KEY = 'scholarpulse_ultra_v4_patch';
+    const STORAGE_KEY = 'scholarpulse_notelk_v5';
+    const PATCH_KEY = 'scholarpulse_notelk_v5_patch';
     const DEFAULT_FAVICON = document.getElementById('dynamic-favicon').href;
+    const MAX_MASTERY_XP = 5000;
 
     let state = {
+      theme: 'dark',
       lang: 'en',
-      user: null, // { name, email, subject, phone, verified: true }
+      user: null,
       xp: 0,
       sidebarHidden: false,
-      clickEffect: 'both',
-      subjects: [], // [{ name, examScores: [], activityPoints: 0 }]
+      clickEffect: 'slow_bloom',
+      subjects: [],
+      units: [],
       modules: [],
       pdfs: [],
       videos: [],
@@ -1173,9 +1180,7 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          state = { ...state, ...JSON.parse(raw) };
-        }
+        if (raw) state = { ...state, ...JSON.parse(raw) };
       } catch (e) { console.warn('State load fallback', e); }
     }
 
@@ -1201,46 +1206,53 @@
       saveState();
     }
 
-    /* ================= ANYWHERE CLICK RIPPLE + SPARKS EFFECT ================= */
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme || 'dark');
+      const btn = document.getElementById('theme-toggle-btn');
+      if (btn) btn.textContent = state.theme === 'dark' ? '☀️ White Mode' : '🌙 Dark Mode';
+    }
+
     document.addEventListener('pointerdown', (e) => {
       if (state.clickEffect === 'off') return;
       const x = e.clientX;
       const y = e.clientY;
 
-      if (state.clickEffect === 'both' || state.clickEffect === 'ripple') {
-        const ripple = document.createElement('div');
-        ripple.className = 'click-ripple';
-        ripple.style.left = x + 'px';
-        ripple.style.top = y + 'px';
-        document.body.appendChild(ripple);
-        setTimeout(() => ripple.remove(), 680);
+      if (state.clickEffect === 'slow_bloom' || state.clickEffect === 'slow_ring') {
+        const ring = document.createElement('div');
+        ring.className = 'slow-bloom-ring';
+        ring.style.left = x + 'px';
+        ring.style.top = y + 'px';
+        document.body.appendChild(ring);
+        setTimeout(() => ring.remove(), 1500);
       }
 
-      if (state.clickEffect === 'both' || state.clickEffect === 'sparks') {
-        const colors = ['#06b6d4', '#6366f1', '#a855f7', '#38bdf8', '#f472b6'];
-        for (let i = 0; i < 8; i++) {
-          const spark = document.createElement('div');
-          spark.className = 'click-spark';
-          const angle = (Math.PI * 2 * i) / 8 + (Math.random() * 0.4);
-          const dist = 28 + Math.random() * 26;
-          spark.style.left = x + 'px';
-          spark.style.top = y + 'px';
-          spark.style.background = colors[i % colors.length];
-          spark.style.boxShadow = `0 0 8px ${colors[i % colors.length]}`;
-          spark.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
-          spark.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
-          document.body.appendChild(spark);
-          setTimeout(() => spark.remove(), 620);
+      if (state.clickEffect === 'slow_bloom' || state.clickEffect === 'slow_orbs') {
+        const palette = ['#38bdf8', '#818cf8', '#a78bfa', '#34d399'];
+        for (let i = 0; i < 6; i++) {
+          const orb = document.createElement('div');
+          orb.className = 'slow-petal-orb';
+          const angle = (Math.PI * 2 * i) / 6 + (Math.random() * 0.35);
+          const dist = 24 + Math.random() * 22;
+          orb.style.left = x + 'px';
+          orb.style.top = y + 'px';
+          orb.style.background = palette[i % palette.length];
+          orb.style.boxShadow = `0 0 10px ${palette[i % palette.length]}`;
+          orb.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+          orb.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+          document.body.appendChild(orb);
+          setTimeout(() => orb.remove(), 1450);
         }
       }
     });
 
-    function setClickEffectStyle(val) {
-      state.clickEffect = val;
-      saveState();
-    }
+    function setClickEffectStyle(val) { state.clickEffect = val; saveState(); }
 
-    /* ================= LANGUAGE SWITCHER (ENGLISH / සිංහල) ================= */
     function toggleLanguage() {
       state.lang = state.lang === 'en' ? 'si' : 'en';
       applyLanguage();
@@ -1257,17 +1269,10 @@
         el.textContent = state.lang === 'en' ? 'සිංහල' : 'English';
       });
       const panelSpan = document.querySelector('#panel-toggle-btn span');
-      if (panelSpan) {
-        panelSpan.textContent = state.sidebarHidden ? dict.btnShowPanel : dict.btnHidePanel;
-      }
+      if (panelSpan) panelSpan.textContent = state.sidebarHidden ? dict.btnShowPanel : dict.btnHidePanel;
     }
 
-    /* ================= WEB AUDIO STUDY FOCUS & AURA PHONK SYNTHESIZER ================= */
-    let audioCtx = null;
-    let musicTimer = null;
-    let noiseNode = null;
-    let masterGain = null;
-    let isMusicPlaying = false;
+    let audioCtx = null, musicTimer = null, noiseNode = null, masterGain = null, isMusicPlaying = false;
 
     function ensureAudioCtx() {
       if (!audioCtx) {
@@ -1279,9 +1284,7 @@
       if (audioCtx.state === 'suspended') audioCtx.resume();
     }
 
-    function updateMusicVolume(val) {
-      if (masterGain) masterGain.gain.value = parseFloat(val);
-    }
+    function updateMusicVolume(val) { if (masterGain) masterGain.gain.value = parseFloat(val); }
 
     function stopMusic() {
       isMusicPlaying = false;
@@ -1294,17 +1297,8 @@
       document.getElementById('music-play-btn').textContent = '▶ Play';
     }
 
-    function toggleMusicPlay() {
-      if (isMusicPlaying) {
-        stopMusic();
-      } else {
-        startSelectedTrack();
-      }
-    }
-
-    function changeMusicTrack() {
-      if (isMusicPlaying) startSelectedTrack();
-    }
+    function toggleMusicPlay() { if (isMusicPlaying) stopMusic(); else startSelectedTrack(); }
+    function changeMusicTrack() { if (isMusicPlaying) startSelectedTrack(); }
 
     function startSelectedTrack() {
       stopMusic();
@@ -1315,8 +1309,7 @@
 
       const sel = document.getElementById('music-track-select');
       const track = sel.value;
-      const label = sel.options[sel.selectedIndex].text;
-      document.getElementById('music-now-playing').textContent = 'Playing: ' + label;
+      document.getElementById('music-now-playing').textContent = 'Playing: ' + sel.options[sel.selectedIndex].text;
 
       if (track === 'focus_brown' || track === 'focus_rain') {
         const bufferSize = audioCtx.sampleRate * 2;
@@ -1332,7 +1325,6 @@
         noiseNode = audioCtx.createBufferSource();
         noiseNode.buffer = buffer;
         noiseNode.loop = true;
-
         const filter = audioCtx.createBiquadFilter();
         filter.type = 'lowpass';
         filter.frequency.value = track === 'focus_rain' ? 950 : 340;
@@ -1340,18 +1332,14 @@
         filter.connect(masterGain);
         noiseNode.start();
       } else if (track === 'focus_gamma') {
-        // 200Hz left + 240Hz right = 40Hz Gamma Focus binaural beat
         const oscL = audioCtx.createOscillator();
         const oscR = audioCtx.createOscillator();
         oscL.frequency.value = 200;
         oscR.frequency.value = 240;
         const g = audioCtx.createGain();
         g.gain.value = 0.16;
-        oscL.connect(g);
-        oscR.connect(g);
-        g.connect(masterGain);
-        oscL.start();
-        oscR.start();
+        oscL.connect(g); oscR.connect(g); g.connect(masterGain);
+        oscL.start(); oscR.start();
         noiseNode = { stop: () => { oscL.stop(); oscR.stop(); }, disconnect: () => g.disconnect() };
       } else if (track === 'focus_lofi') {
         const chords = [
@@ -1371,17 +1359,14 @@
             g.gain.setValueAtTime(0.001, now);
             g.gain.exponentialRampToValueAtTime(0.08, now + 0.15);
             g.gain.exponentialRampToValueAtTime(0.0008, now + 1.8);
-            osc.connect(g);
-            g.connect(masterGain);
-            osc.start(now);
-            osc.stop(now + 1.85);
+            osc.connect(g); g.connect(masterGain);
+            osc.start(now); osc.stop(now + 1.85);
           });
           step++;
         };
         playChord();
         musicTimer = setInterval(playChord, 1900);
       } else {
-        // AURA PHONK SYNTHESIZER (808 Bass + Iconic Cowbell Melody + Punch Kick)
         const cowbellPatterns = {
           phonk_drift: [587.33, 587.33, 698.46, 587.33, 880.00, 783.99, 698.46, 523.25],
           phonk_night: [440.00, 523.25, 659.25, 587.33, 523.25, 493.88, 440.00, 392.00],
@@ -1391,7 +1376,6 @@
         let beat = 0;
         musicTimer = setInterval(() => {
           const now = audioCtx.currentTime;
-          // 808 Sub Kick on every 2nd 8th-note
           if (beat % 2 === 0) {
             const kick = audioCtx.createOscillator();
             const kg = audioCtx.createGain();
@@ -1400,36 +1384,26 @@
             kick.frequency.exponentialRampToValueAtTime(38, now + 0.22);
             kg.gain.setValueAtTime(0.45, now);
             kg.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-            kick.connect(kg);
-            kg.connect(masterGain);
-            kick.start(now);
-            kick.stop(now + 0.3);
+            kick.connect(kg); kg.connect(masterGain);
+            kick.start(now); kick.stop(now + 0.3);
           }
-          // Phonk Cowbell Synth
           const freq = notes[beat % notes.length];
           const cb1 = audioCtx.createOscillator();
           const cb2 = audioCtx.createOscillator();
           const cbg = audioCtx.createGain();
-          cb1.type = 'square';
-          cb2.type = 'sawtooth';
+          cb1.type = 'square'; cb2.type = 'sawtooth';
           cb1.frequency.setValueAtTime(freq, now);
           cb2.frequency.setValueAtTime(freq * 1.48, now);
           cbg.gain.setValueAtTime(0.11, now);
           cbg.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
-          cb1.connect(cbg);
-          cb2.connect(cbg);
-          cbg.connect(masterGain);
-          cb1.start(now);
-          cb2.start(now);
-          cb1.stop(now + 0.2);
-          cb2.stop(now + 0.2);
+          cb1.connect(cbg); cb2.connect(cbg); cbg.connect(masterGain);
+          cb1.start(now); cb2.start(now); cb1.stop(now + 0.2); cb2.stop(now + 0.2);
           beat++;
         }, 230);
       }
     }
 
-    /* ================= 1. BLANK REGISTRATION & PHONE OTP VERIFICATION ================= */
-    async function sendPhoneOTP(isResend = false) {
+    async function sendPhoneOTP() {
       const name = document.getElementById('reg-name').value.trim();
       const email = document.getElementById('reg-email').value.trim();
       const subject = document.getElementById('reg-subject').value.trim();
@@ -1444,11 +1418,9 @@
         return;
       }
       errEl.style.display = 'none';
-
       pendingRegistration = { name, email, subject, phone: `${code} ${phone}` };
       generatedOTP = String(Math.floor(100000 + Math.random() * 900000));
 
-      // Optional real SMS webhook dispatch if user provided an API endpoint
       if (webhook) {
         try {
           await fetch(webhook, {
@@ -1456,15 +1428,11 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ phone: pendingRegistration.phone, otp: generatedOTP })
           });
-        } catch (err) {
-          console.warn('Webhook fallback to local SMS gateway display', err);
-        }
+        } catch (err) {}
       }
 
-      document.getElementById('otp-sent-label').textContent =
-        `Enter the 6-digit SMS code sent to ${pendingRegistration.phone}`;
+      document.getElementById('otp-sent-label').textContent = `Enter the 6-digit SMS code sent to ${pendingRegistration.phone}`;
       document.getElementById('generated-otp-display').textContent = generatedOTP;
-
       document.getElementById('auth-step-1').style.display = 'none';
       document.getElementById('auth-step-2').style.display = 'block';
       document.querySelectorAll('.otp-digit').forEach(inp => inp.value = '');
@@ -1478,9 +1446,7 @@
 
     function autoFillOTP() {
       const inputs = document.querySelectorAll('.otp-digit');
-      generatedOTP.split('').forEach((ch, idx) => {
-        if (inputs[idx]) inputs[idx].value = ch;
-      });
+      generatedOTP.split('').forEach((ch, idx) => { if (inputs[idx]) inputs[idx].value = ch; });
     }
 
     document.querySelectorAll('.otp-digit').forEach((inp, idx, arr) => {
@@ -1497,7 +1463,7 @@
       const entered = Array.from(document.querySelectorAll('.otp-digit')).map(i => i.value).join('');
       const errEl = document.getElementById('otp-error');
       if (entered !== generatedOTP) {
-        errEl.textContent = 'Incorrect 6-digit SMS verification code. Please check and try again.';
+        errEl.textContent = 'Incorrect 6-digit SMS verification code. Please try again.';
         errEl.style.display = 'block';
         return;
       }
@@ -1518,18 +1484,15 @@
       document.getElementById('side-student-subject').textContent = state.user.subject;
       document.getElementById('side-student-phone').textContent = `✓ ${state.user.phone}`;
       document.getElementById('header-greeting').textContent = `Welcome, ${state.user.name}`;
-      document.getElementById('header-subline').textContent = `${state.user.subject} • ${state.user.email}`;
+      document.getElementById('header-subline').textContent = `${state.user.subject} • Self-Study Mode`;
+      document.getElementById('click-effect-select').value = state.clickEffect || 'slow_bloom';
 
-      document.getElementById('click-effect-select').value = state.clickEffect || 'both';
+      if (state.sidebarHidden) document.getElementById('app-shell').classList.add('panel-hidden');
+      if (state.customFavicon) document.getElementById('dynamic-favicon').href = state.customFavicon;
 
-      if (state.sidebarHidden) {
-        document.getElementById('app-shell').classList.add('panel-hidden');
-      }
-      if (state.customFavicon) {
-        document.getElementById('dynamic-favicon').href = state.customFavicon;
-      }
-
+      applyTheme();
       applyLanguage();
+      renderSyllabusUnits();
       renderModules();
       renderProfileAndMarks();
       renderPDFLibrary();
@@ -1539,14 +1502,8 @@
       applyStoredHTMLPatch();
     }
 
-    function logoutStudent() {
-      stopMusic();
-      state.user = null;
-      saveState();
-      location.reload();
-    }
+    function logoutStudent() { stopMusic(); state.user = null; saveState(); location.reload(); }
 
-    /* ================= 2. PANEL HIDE & TAB NAVIGATION ================= */
     function toggleSidebar() {
       const shell = document.getElementById('app-shell');
       state.sidebarHidden = !state.sidebarHidden;
@@ -1556,9 +1513,7 @@
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === '[' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
-        toggleSidebar();
-      }
+      if (e.key === '[' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) toggleSidebar();
     });
 
     function switchTab(tabId, btnEl) {
@@ -1568,14 +1523,74 @@
       if (btnEl) btnEl.classList.add('active');
     }
 
-    /* ================= 3. PROGRESS & STUDENT PROFILE + SUBJECT MARKS ================= */
+    function addStudyUnit() {
+      const subj = document.getElementById('unit-subj-input').value.trim() || (state.user ? state.user.subject : 'General');
+      const title = document.getElementById('unit-title-input').value.trim();
+      const summary = document.getElementById('unit-summary-input').value.trim();
+      if (!title) { alert('Please enter a Unit / Lesson Title!'); return; }
+
+      if (!state.subjects.some(s => s.name.toLowerCase() === subj.toLowerCase())) {
+        state.subjects.push({ name: subj, examScores: [], activityPoints: 0 });
+      }
+
+      state.units.push({ id: 'unit_' + Date.now(), subject: subj, title, summary, mastered: false });
+      document.getElementById('unit-title-input').value = '';
+      document.getElementById('unit-summary-input').value = '';
+      addXP(15, subj);
+      renderSyllabusUnits();
+    }
+
+    function toggleUnitMastered(id) {
+      const u = state.units.find(x => x.id === id);
+      if (!u) return;
+      u.mastered = !u.mastered;
+      if (u.mastered) addXP(45, u.subject); else saveState();
+      renderSyllabusUnits();
+    }
+
+    function deleteStudyUnit(id) {
+      state.units = state.units.filter(x => x.id !== id);
+      saveState();
+      renderSyllabusUnits();
+    }
+
+    function renderSyllabusUnits() {
+      const list = document.getElementById('syllabus-units-list');
+      const masteredCount = state.units.filter(u => u.mastered).length;
+      document.getElementById('badge-units').textContent = state.units.length;
+      document.getElementById('mastered-units-badge').textContent = `${masteredCount} / ${state.units.length} Mastered`;
+
+      if (!state.units.length) {
+        list.innerHTML = '<div style="color:var(--text-dim); font-size:13px; text-align:center; padding:24px;">No syllabus units added yet. Add your first chapter on the left!</div>';
+        return;
+      }
+
+      list.innerHTML = state.units.map(u => `
+        <div class="unit-row" style="border-left: 4px solid ${u.mastered ? 'var(--success)' : 'var(--accent)'};">
+          <div style="flex:1;">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="note-tag">${u.subject}</span>
+              <strong style="font-size:14px; text-decoration:${u.mastered ? 'line-through' : 'none'};">${u.title}</strong>
+            </div>
+            ${u.summary ? `<div style="font-size:12.5px; color:var(--text-muted); margin-top:5px;">${u.summary}</div>` : ''}
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button class="btn ${u.mastered ? 'btn-success' : 'btn-secondary'} btn-sm" onclick="toggleUnitMastered('${u.id}')">
+              ${u.mastered ? '✓ Mastered' : 'Mark Mastered'}
+            </button>
+            <button class="btn btn-danger btn-sm" onclick="deleteStudyUnit('${u.id}')">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
     function updateTopProgress() {
-      const pct = Math.min(100, Math.round((state.xp / 1000) * 100));
+      const pct = Math.min(100, ((state.xp / MAX_MASTERY_XP) * 100)).toFixed(1);
       document.getElementById('progress-pct-text').textContent = pct + '%';
       document.getElementById('progress-fill').style.width = pct + '%';
       document.getElementById('badge-profile-pct').textContent = pct + '%';
       document.getElementById('progress-xp-label').textContent =
-        `${state.xp} XP • Rises only from your real study work`;
+        `${state.xp.toLocaleString()} / ${MAX_MASTERY_XP.toLocaleString()} XP • Realistic slow-earn mastery scale`;
     }
 
     function updateBadges() {
@@ -1589,11 +1604,10 @@
     }
 
     function computeSubjectMark(subj) {
-      // Combine exam average (70% weight when exams exist) + continuous study activity points (up to 30 or 100%)
-      const activityScore = Math.min(100, Math.round((subj.activityPoints || 0) / 3));
+      const activityScore = Math.min(100, Math.round(((subj.activityPoints || 0) / 600) * 100));
       if (subj.examScores && subj.examScores.length > 0) {
         const examAvg = subj.examScores.reduce((a, b) => a + b, 0) / subj.examScores.length;
-        return Math.min(100, Math.round(examAvg * 0.75 + activityScore * 0.25));
+        return Math.min(100, Math.round(examAvg * 0.8 + activityScore * 0.2));
       }
       return activityScore;
     }
@@ -1604,7 +1618,7 @@
       if (mark >= 65) return 'B';
       if (mark >= 50) return 'C';
       if (mark >= 35) return 'S';
-      return 'W (Keep Practicing)';
+      return 'W (In Progress)';
     }
 
     function addStudentSubject() {
@@ -1623,9 +1637,9 @@
       document.getElementById('prof-email').textContent = state.user.email;
       document.getElementById('prof-phone').textContent = `✓ ${state.user.phone}`;
 
-      const overallPct = Math.min(100, Math.round((state.xp / 1000) * 100));
+      const overallPct = Math.min(100, ((state.xp / MAX_MASTERY_XP) * 100)).toFixed(1);
       document.getElementById('prof-big-pct').textContent = overallPct + '%';
-      document.getElementById('prof-big-xp').textContent = state.xp;
+      document.getElementById('prof-big-xp').textContent = state.xp.toLocaleString();
 
       const list = document.getElementById('subject-marks-list');
       if (!state.subjects.length) {
@@ -1634,7 +1648,7 @@
       }
 
       let totalMarkSum = 0;
-      list.innerHTML = state.subjects.map((s, idx) => {
+      list.innerHTML = state.subjects.map(s => {
         const mark = computeSubjectMark(s);
         totalMarkSum += mark;
         const grade = getLetterGrade(mark);
@@ -1643,50 +1657,35 @@
           <div class="subject-mark-row">
             <div>
               <div style="font-weight:700; font-size:15px;">📘 ${s.name}</div>
-              <div style="font-size:12px; color:var(--text-muted);">
-                Exams Taken: ${examCount} • Study Activity XP: ${s.activityPoints || 0}
-              </div>
+              <div style="font-size:12px; color:var(--text-muted);">Exams Taken: ${examCount} • Study XP: ${s.activityPoints || 0} / 600</div>
             </div>
             <div style="display:flex; align-items:center; gap:12px;">
               <div style="text-align:right;">
-                <div style="font-size:20px; font-weight:800; color:#fff;">${mark} / 100</div>
-                <div style="font-size:11px; color:var(--text-dim);">Calculated Subject Score</div>
+                <div style="font-size:20px; font-weight:800;">${mark} / 100</div>
+                <div style="font-size:11px; color:var(--text-dim);">Earned Subject Score</div>
               </div>
               <span class="grade-pill">${grade}</span>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join('');
 
-      const avg = Math.round(totalMarkSum / state.subjects.length);
-      document.getElementById('prof-avg-mark').textContent = avg + '%';
+      document.getElementById('prof-avg-mark').textContent = Math.round(totalMarkSum / state.subjects.length) + '%';
     }
 
-    /* ================= 4. ADD-ON WORKSPACE MODULES (10+ LIVE TOOLS) ================= */
     function addWorkspaceModule(type) {
       const id = 'mod_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
       const defaults = {
-        pomodoro: {},
-        countdown: { title: 'Term / Final Exam', date: '' },
-        tasks: { items: [] },
-        gradeCalc: { current: '', target: '85' },
-        flashcards: { cards: [], idx: 0, flipped: false },
-        formulas: { cards: [] },
-        streak: { days: 1, lastDate: new Date().toDateString() },
-        timetable: { slots: [] },
-        unitConv: {},
-        scratchpad: { text: '' }
+        pomodoro: {}, countdown: { title: 'Term / Final Exam', date: '' }, tasks: { items: [] },
+        gradeCalc: { current: '', target: '85' }, flashcards: { cards: [], idx: 0, flipped: false },
+        formulas: { cards: [] }, streak: { days: 1 }, timetable: { slots: [] },
+        unitConv: {}, scratchpad: { text: '' }
       };
       state.modules.push({ id, type, data: defaults[type] || {} });
-      addXP(10);
+      addXP(5);
       renderModules();
     }
 
-    function removeModule(id) {
-      state.modules = state.modules.filter(m => m.id !== id);
-      saveState();
-      renderModules();
-    }
+    function removeModule(id) { state.modules = state.modules.filter(m => m.id !== id); saveState(); renderModules(); }
 
     function renderModules() {
       const grid = document.getElementById('active-modules-grid');
@@ -1697,244 +1696,82 @@
       state.modules.forEach(mod => {
         const card = document.createElement('div');
         card.className = 'card';
-
         if (mod.type === 'pomodoro') {
-          card.innerHTML = `
-            <div class="card-header">
-              <span class="card-title">⏱️ Pomodoro Focus Timer</span>
-              <button class="btn btn-danger btn-sm" onclick="removeModule('${mod.id}')">Remove</button>
-            </div>
+          card.innerHTML = `<div class="card-header"><span class="card-title">⏱️ Pomodoro Focus Timer</span><button class="btn btn-danger btn-sm" onclick="removeModule('${mod.id}')">Remove</button></div>
             <div id="pomo-disp-${mod.id}" style="font-size:34px; font-weight:800; text-align:center; margin:10px 0; color:var(--accent-2);">25:00</div>
-            <div style="display:flex; gap:8px; justify-content:center;">
-              <button class="btn btn-primary btn-sm" onclick="startPomo('${mod.id}')">Start 25m</button>
-              <button class="btn btn-secondary btn-sm" onclick="completePomoSession('${mod.id}')">Log Done (+30 XP)</button>
-            </div>`;
+            <div style="display:flex; gap:8px; justify-content:center;"><button class="btn btn-primary btn-sm" onclick="startPomo('${mod.id}')">Start 25m</button><button class="btn btn-secondary btn-sm" onclick="completePomoSession()">Log 25m (+25 XP)</button></div>`;
         } else if (mod.type === 'countdown') {
-          const daysLeft = mod.data.date
-            ? Math.max(0, Math.ceil((new Date(mod.data.date) - new Date()) / 86400000))
-            : '--';
-          card.innerHTML = `
-            <div class="card-header">
-              <span class="card-title">📅 Exam Countdown</span>
-              <button class="btn btn-danger btn-sm" onclick="removeModule('${mod.id}')">Remove</button>
-            </div>
-            <input class="g-input" style="margin-bottom:8px;" value="${mod.data.title || ''}" placeholder="Exam Name"
-              onchange="updateModData('${mod.id}', 'title', this.value)" />
-            <input type="date" class="g-input" value="${mod.data.date || ''}"
-              onchange="updateModData('${mod.id}', 'date', this.value); renderModules();" />
+          const daysLeft = mod.data.date ? Math.max(0, Math.ceil((new Date(mod.data.date) - new Date()) / 86400000)) : '--';
+          card.innerHTML = `<div class="card-header"><span class="card-title">📅 Exam Countdown</span><button class="btn btn-danger btn-sm" onclick="removeModule('${mod.id}')">Remove</button></div>
+            <input class="g-input" style="margin-bottom:8px;" value="${mod.data.title || ''}" placeholder="Exam Name" onchange="updateModData('${mod.id}', 'title', this.value)" />
+            <input type="date" class="g-input" value="${mod.data.date || ''}" onchange="updateModData('${mod.id}', 'date', this.value); renderModules();" />
             <div style="margin-top:12px; font-size:22px; font-weight:800; color:var(--warning);">${daysLeft} Days Remaining</div>`;
         } else if (mod.type === 'tasks') {
-          const listHtml = (mod.data.items || []).map((t, i) => `
-            <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid var(--border);">
-              <label style="display:flex; gap:8px; align-items:center; cursor:pointer; text-decoration:${t.done ? 'line-through' : 'none'};">
-                <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleModTask('${mod.id}', ${i})" />
-                <span>${t.text}</span>
-              </label>
-              <button class="btn btn-sm" style="color:#fca5a5;" onclick="delModTask('${mod.id}', ${i})">✕</button>
-            </div>`).join('');
-          card.innerHTML = `
-            <div class="card-header">
-              <span class="card-title">✅ Study Task Board</span>
-              <button class="btn btn-danger btn-sm" onclick="removeModule('${mod.id}')">Remove</button>
-            </div>
-            <div style="display:flex; gap:6px; margin-bottom:10px;">
-              <input id="task-in-${mod.id}" class="g-input" placeholder="Add study task..." />
-              <button class="btn btn-primary btn-sm" onclick="addModTask('${mod.id}')">Add</button>
-            </div>
-            <div>${listHtml || '<span style="font-size:12px;color:var(--text-dim);">No tasks yet.</span>'}</div>`;
+          const listHtml = (mod.data.items || []).map((t, i) => `<div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid var(--border);"><label style="display:flex; gap:8px; align-items:center; cursor:pointer; text-decoration:${t.done ? 'line-through' : 'none'};"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleModTask('${mod.id}', ${i})" /><span>${t.text}</span></label><button class="btn btn-sm" style="color:var(--danger);" onclick="delModTask('${mod.id}', ${i})">✕</button></div>`).join('');
+          card.innerHTML = `<div class="card-header"><span class="card-title">✅ Study Task Board</span><button class="btn btn-danger btn-sm" onclick="removeModule('${mod.id}')">Remove</button></div>
+            <div style="display:flex; gap:6px; margin-bottom:10px;"><input id="task-in-${mod.id}" class="g-input" placeholder="Add study task..." /><button class="btn btn-primary btn-sm" onclick="addModTask('${mod.id}')">Add</button></div><div>${listHtml || '<span style="font-size:12px;color:var(--text-dim);">No tasks yet.</span>'}</div>`;
         } else if (mod.type === 'gradeCalc') {
-          card.innerHTML = `
-            <div class="card-header">
-              <span class="card-title">🎯 A+ Grade Target Calculator</span>
-              <button class="btn btn-danger btn-sm" onclick="removeModule('${mod.id}')">Remove</button>
-            </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-              <input id="gc-cur-${mod.id}" type="number" class="g-input" placeholder="Last Mark (%)" />
-              <input id="gc-tar-${mod.id}" type="number" class="g-input" value="85" placeholder="Target A+ (%)" />
-            </div>
-            <button class="btn btn-secondary btn-sm w-full" style="margin-top:8px;" onclick="calcGradeTarget('${mod.id}')">Calculate Gap</button>
-            <div id="gc-res-${mod.id}" style="margin-top:10px; font-size:13px; color:var(--accent-2);"></div>`;
+          card.innerHTML = `<div class="card-header"><span class="card-title">🎯 A+ Grade Target Calculator</span><button class="btn btn-danger btn-sm" onclick="removeModule('${mod.id}')">Remove</button></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;"><input id="gc-cur-${mod.id}" type="number" class="g-input" placeholder="Last Mark (%)" /><input id="gc-tar-${mod.id}" type="number" class="g-input" value="85" placeholder="Target A+ (%)" /></div>
+            <button class="btn btn-secondary btn-sm w-full" style="margin-top:8px;" onclick="calcGradeTarget('${mod.id}')">Calculate Gap</button><div id="gc-res-${mod.id}" style="margin-top:10px; font-size:13px; color:var(--accent-2);"></div>`;
         } else if (mod.type === 'flashcards') {
-          const cards = mod.data.cards || [];
-          const cur = cards[mod.data.idx || 0];
-          card.innerHTML = `
-            <div class="card-header">
-              <span class="card-title">🃏 Active Recall Flashcards (${cards.length})</span>
-              <button class="btn btn-danger btn-sm" onclick="removeModule('${mod.id}')">Remove</button>
-            </div>
-            <div style="display:flex; gap:6px; margin-bottom:10px;">
-              <input id="fc-q-${mod.id}" class="g-input" placeholder="Question" />
-              <input id="fc-a-${mod.id}" class="g-input" placeholder="Answer" />
-              <button class="btn btn-primary btn-sm" onclick="addFlashcard('${mod.id}')">+</button>
-            </div>
-            ${cur ? `
-              <div onclick="flipFlashcard('${mod.id}')" style="cursor:pointer; padding:18px; border-radius:12px; background:#080d1a; border:1px solid var(--accent); text-align:center; min-height:84px; display:grid; place-items:center;">
-                <strong>${mod.data.flipped ? '💡 ' + cur.a : '❓ ' + cur.q}</strong>
-              </div>
-              <div style="display:flex; justify-content:space-between; margin-top:8px;">
-                <button class="btn btn-secondary btn-sm" onclick="flipFlashcard('${mod.id}')">Flip Card</button>
-                <button class="btn btn-primary btn-sm" onclick="nextFlashcard('${mod.id}')">Next →</button>
-              </div>
-            ` : '<div style="font-size:12px; color:var(--text-dim);">Add Q&A pairs above to quiz yourself.</div>'}`;
+          const cards = mod.data.cards || []; const cur = cards[mod.data.idx || 0];
+          card.innerHTML = `<div class="card-header"><span class="card-title">🃏 Flashcards (${cards.length})</span><button class="btn btn-danger btn-sm" onclick="removeModule('${mod.id}')">Remove</button></div>
+            <div style="display:flex; gap:6px; margin-bottom:10px;"><input id="fc-q-${mod.id}" class="g-input" placeholder="Question" /><input id="fc-a-${mod.id}" class="g-input" placeholder="Answer" /><button class="btn btn-primary btn-sm" onclick="addFlashcard('${mod.id}')">+</button></div>
+            ${cur ? `<div onclick="flipFlashcard('${mod.id}')" style="cursor:pointer; padding:18px; border-radius:12px; background:var(--bg-elevated); border:1px solid var(--accent); text-align:center; min-height:84px; display:grid; place-items:center;"><strong>${mod.data.flipped ? '💡 ' + cur.a : '❓ ' + cur.q}</strong></div><div style="display:flex; justify-content:space-between; margin-top:8px;"><button class="btn btn-secondary btn-sm" onclick="flipFlashcard('${mod.id}')">Flip</button><button class="btn btn-primary btn-sm" onclick="nextFlashcard('${mod.id}')">Next →</button></div>` : '<div style="font-size:12px; color:var(--text-dim);">Add Q&A pairs above.</div>'}`;
         } else if (mod.type === 'formulas') {
-          const cardsHtml = (mod.data.cards || []).map(c =>
-            `<div style="background:#080d1a; padding:8px 10px; border-radius:8px; margin-top:6px; font-size:13px;"><strong>${c.k}:</strong> ${c.v}</div>`
-          ).join('');
-          card.innerHTML = `
-            <div class="card-header">
-              <span class="card-title">🧪 Formula &amp; Concept Card</span>
-              <button class="btn btn-danger btn-sm" onclick="removeModule('${mod.id}')">Remove</button>
-            </div>
-            <div style="display:flex; gap:6px;">
-              <input id="fk-${mod.id}" class="g-input" placeholder="Formula Name" />
-              <input id="fv-${mod.id}" class="g-input" placeholder="Equation" />
-              <button class="btn btn-primary btn-sm" onclick="addFormulaCard('${mod.id}')">+</button>
-            </div>
-            ${cardsHtml}`;
+          const cardsHtml = (mod.data.cards || []).map(c => `<div style="background:var(--bg-elevated); padding:8px 10px; border-radius:8px; margin-top:6px; font-size:13px;"><strong>${c.k}:</strong> ${c.v}</div>`).join('');
+          card.innerHTML = `<div class="card-header"><span class="card-title">🧪 Formula Card</span><button class="btn btn-danger btn-sm" onclick="removeModule('${mod.id}')">Remove</button></div>
+            <div style="display:flex; gap:6px;"><input id="fk-${mod.id}" class="g-input" placeholder="Name" /><input id="fv-${mod.id}" class="g-input" placeholder="Formula" /><button class="btn btn-primary btn-sm" onclick="addFormulaCard('${mod.id}')">+</button></div>${cardsHtml}`;
         } else if (mod.type === 'streak') {
-          card.innerHTML = `
-            <div class="card-header">
-              <span class="card-title">🔥 Daily Study Streak</span>
-              <button class="btn btn-danger btn-sm" onclick="removeModule('${mod.id}')">Remove</button>
-            </div>
-            <div style="text-align:center; padding:10px 0;">
-              <div style="font-size:32px; font-weight:900; color:var(--warning);">${mod.data.days || 1} Day(s)</div>
-              <button class="btn btn-success btn-sm" style="margin-top:8px;" onclick="checkInStreak('${mod.id}')">Check-In Today (+20 XP)</button>
-            </div>`;
+          card.innerHTML = `<div class="card-header"><span class="card-title">🔥 Daily Streak</span><button class="btn btn-danger btn-sm" onclick="removeModule('${mod.id}')">Remove</button></div>
+            <div style="text-align:center; padding:10px 0;"><div style="font-size:32px; font-weight:900; color:var(--warning);">${mod.data.days || 1} Day(s)</div><button class="btn btn-success btn-sm" style="margin-top:8px;" onclick="checkInStreak('${mod.id}')">Check-In (+15 XP)</button></div>`;
         } else if (mod.type === 'timetable') {
-          const rows = (mod.data.slots || []).map(s =>
-            `<div style="padding:6px 8px; background:#080d1a; border-radius:8px; margin-top:6px; font-size:12.5px;">⏰ <strong>${s.t}</strong> — ${s.s}</div>`
-          ).join('');
-          card.innerHTML = `
-            <div class="card-header">
-              <span class="card-title">🗓️ Quick Study Timetable</span>
-              <button class="btn btn-danger btn-sm" onclick="removeModule('${mod.id}')">Remove</button>
-            </div>
-            <div style="display:flex; gap:6px;">
-              <input id="tt-t-${mod.id}" class="g-input" placeholder="Time (e.g. 7:00 PM)" />
-              <input id="tt-s-${mod.id}" class="g-input" placeholder="Subject" />
-              <button class="btn btn-primary btn-sm" onclick="addTimetableSlot('${mod.id}')">+</button>
-            </div>
-            ${rows}`;
+          const rows = (mod.data.slots || []).map(s => `<div style="padding:6px 8px; background:var(--bg-elevated); border-radius:8px; margin-top:6px; font-size:12.5px;">⏰ <strong>${s.t}</strong> — ${s.s}</div>`).join('');
+          card.innerHTML = `<div class="card-header"><span class="card-title">🗓️ Quick Timetable</span><button class="btn btn-danger btn-sm" onclick="removeModule('${mod.id}')">Remove</button></div>
+            <div style="display:flex; gap:6px;"><input id="tt-t-${mod.id}" class="g-input" placeholder="Time" /><input id="tt-s-${mod.id}" class="g-input" placeholder="Subject" /><button class="btn btn-primary btn-sm" onclick="addTimetableSlot('${mod.id}')">+</button></div>${rows}`;
         } else if (mod.type === 'unitConv') {
-          card.innerHTML = `
-            <div class="card-header">
-              <span class="card-title">🧭 Science &amp; Maritime Converter</span>
-              <button class="btn btn-danger btn-sm" onclick="removeModule('${mod.id}')">Remove</button>
-            </div>
-            <div style="display:flex; gap:8px;">
-              <input id="uc-v-${mod.id}" type="number" class="g-input" value="1" oninput="runUnitConv('${mod.id}')" />
-              <select id="uc-m-${mod.id}" class="g-select" onchange="runUnitConv('${mod.id}')">
-                <option value="knots_kmh">Knots → km/h</option>
-                <option value="nm_km">Nautical Miles → km</option>
-                <option value="c_k">°C → Kelvin</option>
-                <option value="j_cal">Joules → Calories</option>
-              </select>
-            </div>
+          card.innerHTML = `<div class="card-header"><span class="card-title">🧭 Science &amp; Maritime Converter</span><button class="btn btn-danger btn-sm" onclick="removeModule('${mod.id}')">Remove</button></div>
+            <div style="display:flex; gap:8px;"><input id="uc-v-${mod.id}" type="number" class="g-input" value="1" oninput="runUnitConv('${mod.id}')" /><select id="uc-m-${mod.id}" class="g-select" onchange="runUnitConv('${mod.id}')"><option value="knots_kmh">Knots → km/h</option><option value="nm_km">NM → km</option><option value="c_k">°C → K</option><option value="j_cal">J → cal</option></select></div>
             <div id="uc-out-${mod.id}" style="margin-top:10px; font-weight:700; color:var(--success);">1 Knots = 1.852 km/h</div>`;
         } else if (mod.type === 'scratchpad') {
-          card.innerHTML = `
-            <div class="card-header">
-              <span class="card-title">🗒️ Quick Study Scratchpad</span>
-              <button class="btn btn-danger btn-sm" onclick="removeModule('${mod.id}')">Remove</button>
-            </div>
-            <textarea class="g-textarea" rows="5" placeholder="Write quick notes, formulas, or reminders..."
-              oninput="updateModData('${mod.id}', 'text', this.value)">${mod.data.text || ''}</textarea>`;
+          card.innerHTML = `<div class="card-header"><span class="card-title">🗒️ Quick Scratchpad</span><button class="btn btn-danger btn-sm" onclick="removeModule('${mod.id}')">Remove</button></div>
+            <textarea class="g-textarea" rows="5" placeholder="Write quick notes..." oninput="updateModData('${mod.id}', 'text', this.value)">${mod.data.text || ''}</textarea>`;
         }
-
         grid.appendChild(card);
       });
     }
 
-    function updateModData(id, key, val) {
-      const m = state.modules.find(x => x.id === id);
-      if (m) { m.data[key] = val; saveState(); }
-    }
+    function updateModData(id, key, val) { const m = state.modules.find(x => x.id === id); if (m) { m.data[key] = val; saveState(); } }
     function startPomo(id) {
-      let secs = 25 * 60;
-      const el = document.getElementById('pomo-disp-' + id);
-      clearInterval(window['pomo_' + id]);
+      let secs = 25 * 60; const el = document.getElementById('pomo-disp-' + id); clearInterval(window['pomo_' + id]);
       window['pomo_' + id] = setInterval(() => {
-        secs--;
-        if (secs <= 0) { clearInterval(window['pomo_' + id]); completePomoSession(id); return; }
-        const m = String(Math.floor(secs / 60)).padStart(2, '0');
-        const s = String(secs % 60).padStart(2, '0');
-        if (el) el.textContent = `${m}:${s}`;
+        secs--; if (secs <= 0) { clearInterval(window['pomo_' + id]); completePomoSession(); return; }
+        if (el) el.textContent = `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
       }, 1000);
     }
-    function completePomoSession() { addXP(30); alert('Focus Session Completed! +30 XP added.'); }
-    function addModTask(id) {
-      const inp = document.getElementById('task-in-' + id);
-      const m = state.modules.find(x => x.id === id);
-      if (m && inp.value.trim()) { m.data.items.push({ text: inp.value.trim(), done: false }); saveState(); renderModules(); }
-    }
-    function toggleModTask(id, idx) {
-      const m = state.modules.find(x => x.id === id);
-      if (m) {
-        m.data.items[idx].done = !m.data.items[idx].done;
-        if (m.data.items[idx].done) addXP(15); else saveState();
-        renderModules();
-      }
-    }
-    function delModTask(id, idx) {
-      const m = state.modules.find(x => x.id === id);
-      if (m) { m.data.items.splice(idx, 1); saveState(); renderModules(); }
-    }
+    function completePomoSession() { addXP(25); alert('25-Minute Focus Session Logged! +25 XP earned.'); }
+    function addModTask(id) { const inp = document.getElementById('task-in-' + id); const m = state.modules.find(x => x.id === id); if (m && inp.value.trim()) { m.data.items.push({ text: inp.value.trim(), done: false }); saveState(); renderModules(); } }
+    function toggleModTask(id, idx) { const m = state.modules.find(x => x.id === id); if (m) { m.data.items[idx].done = !m.data.items[idx].done; if (m.data.items[idx].done) addXP(10); else saveState(); renderModules(); } }
+    function delModTask(id, idx) { const m = state.modules.find(x => x.id === id); if (m) { m.data.items.splice(idx, 1); saveState(); renderModules(); } }
     function calcGradeTarget(id) {
       const cur = parseFloat(document.getElementById('gc-cur-' + id).value) || 0;
       const tar = parseFloat(document.getElementById('gc-tar-' + id).value) || 85;
       const gap = Math.max(0, tar - cur);
-      document.getElementById('gc-res-' + id).textContent =
-        gap === 0 ? 'You have already reached your A+ target!' : `You need +${gap.toFixed(1)}% improvement (${Math.ceil(gap / 4)} practice papers).`;
+      document.getElementById('gc-res-' + id).textContent = gap === 0 ? 'A+ target reached!' : `Need +${gap.toFixed(1)}% (${Math.ceil(gap / 4)} practice papers).`;
     }
-    function addFlashcard(id) {
-      const q = document.getElementById('fc-q-' + id).value.trim();
-      const a = document.getElementById('fc-a-' + id).value.trim();
-      const m = state.modules.find(x => x.id === id);
-      if (m && q && a) { m.data.cards.push({ q, a }); addXP(10); renderModules(); }
-    }
-    function flipFlashcard(id) {
-      const m = state.modules.find(x => x.id === id);
-      if (m) { m.data.flipped = !m.data.flipped; renderModules(); }
-    }
-    function nextFlashcard(id) {
-      const m = state.modules.find(x => x.id === id);
-      if (m && m.data.cards.length) {
-        m.data.idx = ((m.data.idx || 0) + 1) % m.data.cards.length;
-        m.data.flipped = false;
-        addXP(5);
-        renderModules();
-      }
-    }
-    function addFormulaCard(id) {
-      const k = document.getElementById('fk-' + id).value.trim();
-      const v = document.getElementById('fv-' + id).value.trim();
-      const m = state.modules.find(x => x.id === id);
-      if (m && k && v) { m.data.cards.push({ k, v }); addXP(10); renderModules(); }
-    }
-    function checkInStreak(id) {
-      const m = state.modules.find(x => x.id === id);
-      if (m) { m.data.days = (m.data.days || 1) + 1; addXP(20); renderModules(); }
-    }
-    function addTimetableSlot(id) {
-      const t = document.getElementById('tt-t-' + id).value.trim();
-      const s = document.getElementById('tt-s-' + id).value.trim();
-      const m = state.modules.find(x => x.id === id);
-      if (m && t && s) { m.data.slots.push({ t, s }); saveState(); renderModules(); }
-    }
+    function addFlashcard(id) { const q = document.getElementById('fc-q-' + id).value.trim(); const a = document.getElementById('fc-a-' + id).value.trim(); const m = state.modules.find(x => x.id === id); if (m && q && a) { m.data.cards.push({ q, a }); addXP(8); renderModules(); } }
+    function flipFlashcard(id) { const m = state.modules.find(x => x.id === id); if (m) { m.data.flipped = !m.data.flipped; renderModules(); } }
+    function nextFlashcard(id) { const m = state.modules.find(x => x.id === id); if (m && m.data.cards.length) { m.data.idx = ((m.data.idx || 0) + 1) % m.data.cards.length; m.data.flipped = false; addXP(4); renderModules(); } }
+    function addFormulaCard(id) { const k = document.getElementById('fk-' + id).value.trim(); const v = document.getElementById('fv-' + id).value.trim(); const m = state.modules.find(x => x.id === id); if (m && k && v) { m.data.cards.push({ k, v }); addXP(8); renderModules(); } }
+    function checkInStreak(id) { const m = state.modules.find(x => x.id === id); if (m) { m.data.days = (m.data.days || 1) + 1; addXP(15); renderModules(); } }
+    function addTimetableSlot(id) { const t = document.getElementById('tt-t-' + id).value.trim(); const s = document.getElementById('tt-s-' + id).value.trim(); const m = state.modules.find(x => x.id === id); if (m && t && s) { m.data.slots.push({ t, s }); saveState(); renderModules(); } }
     function runUnitConv(id) {
-      const v = parseFloat(document.getElementById('uc-v-' + id).value) || 0;
-      const mode = document.getElementById('uc-m-' + id).value;
-      const map = {
-        knots_kmh: `${v} Knots = ${(v * 1.852).toFixed(3)} km/h`,
-        nm_km: `${v} NM = ${(v * 1.852).toFixed(3)} km`,
-        c_k: `${v} °C = ${(v + 273.15).toFixed(2)} K`,
-        j_cal: `${v} J = ${(v / 4.184).toFixed(3)} cal`
-      };
+      const v = parseFloat(document.getElementById('uc-v-' + id).value) || 0; const mode = document.getElementById('uc-m-' + id).value;
+      const map = { knots_kmh: `${v} Knots = ${(v * 1.852).toFixed(3)} km/h`, nm_km: `${v} NM = ${(v * 1.852).toFixed(3)} km`, c_k: `${v} °C = ${(v + 273.15).toFixed(2)} K`, j_cal: `${v} J = ${(v / 4.184).toFixed(3)} cal` };
       document.getElementById('uc-out-' + id).textContent = map[mode];
     }
 
-    /* ================= 5. UNLIMITED PDF NOTES UPLOAD & AI Q&A ================= */
     async function handlePDFUploads(event) {
       const files = Array.from(event.target.files || []);
       if (!files.length) return;
@@ -1952,24 +1789,18 @@
               const content = await page.getTextContent();
               extractedText += content.items.map(it => it.str).join(' ') + '\n';
             }
-          } catch (err) {
-            extractedText = await file.text();
-          }
-        } else {
-          extractedText = await file.text();
-        }
+          } catch (err) { extractedText = await file.text(); }
+        } else { extractedText = await file.text(); }
 
         const cleanText = extractedText.replace(/\s+/g, ' ').trim();
-        const wordCount = cleanText ? cleanText.split(' ').length : 0;
-
         state.pdfs.push({
           id: 'pdf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           name: file.name,
-          text: cleanText || '(PDF indexed for topic study)',
-          wordCount,
+          text: cleanText || '(PDF indexed for study)',
+          wordCount: cleanText ? cleanText.split(' ').length : 0,
           date: new Date().toLocaleDateString()
         });
-        addXP(40, file.name);
+        addXP(25, file.name);
       }
 
       status.textContent = `✓ Successfully indexed ${files.length} file(s)!`;
@@ -1977,101 +1808,51 @@
       renderPDFLibrary();
     }
 
-    function toggleManualNoteBox() {
-      const box = document.getElementById('manual-note-box');
-      box.style.display = box.style.display === 'none' ? 'block' : 'none';
-    }
-
+    function toggleManualNoteBox() { const box = document.getElementById('manual-note-box'); box.style.display = box.style.display === 'none' ? 'block' : 'none'; }
     function saveManualNote() {
       const title = document.getElementById('manual-note-title').value.trim() || 'Untitled Note';
       const text = document.getElementById('manual-note-text').value.trim();
       if (!text) return;
-      state.pdfs.push({
-        id: 'note_' + Date.now(),
-        name: title + '.txt',
-        text,
-        wordCount: text.split(/\s+/).length,
-        date: new Date().toLocaleDateString()
-      });
-      document.getElementById('manual-note-title').value = '';
-      document.getElementById('manual-note-text').value = '';
-      toggleManualNoteBox();
-      addXP(30, title);
-      renderPDFLibrary();
+      state.pdfs.push({ id: 'note_' + Date.now(), name: title + '.txt', text, wordCount: text.split(/\s+/).length, date: new Date().toLocaleDateString() });
+      document.getElementById('manual-note-title').value = ''; document.getElementById('manual-note-text').value = '';
+      toggleManualNoteBox(); addXP(20, title); renderPDFLibrary();
     }
-
-    function deletePDF(id) {
-      state.pdfs = state.pdfs.filter(p => p.id !== id);
-      saveState();
-      renderPDFLibrary();
-    }
+    function deletePDF(id) { state.pdfs = state.pdfs.filter(p => p.id !== id); saveState(); renderPDFLibrary(); }
 
     function renderPDFLibrary() {
       const list = document.getElementById('pdf-library-list');
-      if (!state.pdfs.length) {
-        list.innerHTML = '<div style="color:var(--text-dim); font-size:13px; padding:16px; text-align:center;">No PDF notes uploaded yet. Click "+ Upload PDF Notes" above.</div>';
-        return;
-      }
-      list.innerHTML = state.pdfs.map(p => `
-        <div class="pdf-item">
-          <div>
-            <div style="font-weight:600; font-size:13.5px;">📄 ${p.name}</div>
-            <div style="font-size:11.5px; color:var(--text-muted);">${p.wordCount.toLocaleString()} words • Added ${p.date}</div>
-          </div>
-          <button class="btn btn-danger btn-sm" onclick="deletePDF('${p.id}')">Delete</button>
-        </div>
-      `).join('');
+      if (!state.pdfs.length) { list.innerHTML = '<div style="color:var(--text-dim); font-size:13px; padding:16px; text-align:center;">No PDF notes uploaded yet.</div>'; return; }
+      list.innerHTML = state.pdfs.map(p => `<div class="pdf-item"><div><div style="font-weight:600; font-size:13.5px;">📄 ${p.name}</div><div style="font-size:11.5px; color:var(--text-muted);">${p.wordCount.toLocaleString()} words • ${p.date}</div></div><button class="btn btn-danger btn-sm" onclick="deletePDF('${p.id}')">Delete</button></div>`).join('');
     }
 
-    function clearAIChat() {
-      document.getElementById('ai-chat-box').innerHTML =
-        '<div class="msg ai">Chat cleared. Ask any question based on your uploaded PDF notes!</div>';
-    }
+    function clearAIChat() { document.getElementById('ai-chat-box').innerHTML = '<div class="msg ai">Chat cleared. Ask any question based on your uploaded PDF notes!</div>'; }
 
     function askNotesAI() {
-      const inp = document.getElementById('ai-question-input');
-      const q = inp.value.trim();
-      if (!q) return;
-      inp.value = '';
-
+      const inp = document.getElementById('ai-question-input'); const q = inp.value.trim(); if (!q) return; inp.value = '';
       const chat = document.getElementById('ai-chat-box');
       chat.innerHTML += `<div class="msg user">${q}</div>`;
-
       const keywords = q.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(w => w.length > 2);
       let matches = [];
-
       state.pdfs.forEach(pdf => {
-        const sentences = pdf.text.split(/(?<=[.!?])\s+/);
-        sentences.forEach(sent => {
-          const low = sent.toLowerCase();
-          let score = 0;
+        pdf.text.split(/(?<=[.!?])\s+/).forEach(sent => {
+          const low = sent.toLowerCase(); let score = 0;
           keywords.forEach(kw => { if (low.includes(kw)) score++; });
           if (score > 0) matches.push({ score, sent: sent.trim(), source: pdf.name });
         });
       });
-
       matches.sort((a, b) => b.score - a.score);
-      let reply = '';
-      if (!state.pdfs.length) {
-        reply = 'Please upload at least one PDF or text note first so I can answer directly from your study material!';
-      } else if (matches.length) {
-        const top = matches.slice(0, 4);
-        reply = `Based on your uploaded notes (${[...new Set(top.map(m => m.source))].join(', ')}):\n\n` +
-          top.map((m, i) => `${i + 1}. ${m.sent}`).join('\n\n');
-      } else {
-        const sample = state.pdfs[0].text.slice(0, 260);
-        reply = `I searched ${state.pdfs.length} uploaded document(s) for "${q}". Closest context from "${state.pdfs[0].name}":\n\n"${sample}..."`;
-      }
-
+      let reply = !state.pdfs.length
+        ? 'Please upload at least one PDF or text note first so I can answer from your notes!'
+        : matches.length
+          ? `Based on (${[...new Set(matches.slice(0, 4).map(m => m.source))].join(', ')}):\n\n` + matches.slice(0, 4).map((m, i) => `${i + 1}. ${m.sent}`).join('\n\n')
+          : `Closest context from "${state.pdfs[0].name}":\n\n"${state.pdfs[0].text.slice(0, 260)}..."`;
       chat.innerHTML += `<div class="msg ai">${reply}</div>`;
       chat.scrollTop = chat.scrollHeight;
-      addXP(15, q);
+      addXP(10, q);
     }
 
-    /* ================= 6. YOUTUBE VIDEO HUB (20-30+ VIDEOS) ================= */
     function extractYouTubeID(url) {
-      const reg = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
-      const m = url.match(reg);
+      const m = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
       return m ? m[1] : null;
     }
 
@@ -2079,46 +1860,22 @@
       const url = document.getElementById('yt-single-url').value.trim();
       const title = document.getElementById('yt-single-title').value.trim();
       const ytId = extractYouTubeID(url);
-      if (!ytId) { alert('Please enter a valid YouTube video URL.'); return; }
-
-      state.videos.push({
-        id: 'yt_' + Date.now(),
-        ytId,
-        title: title || `Lesson Video #${state.videos.length + 1}`,
-        url
-      });
-      document.getElementById('yt-single-url').value = '';
-      document.getElementById('yt-single-title').value = '';
-      addXP(20, title);
-      renderYouTubeGrid();
+      if (!ytId) { alert('Please enter a valid YouTube URL.'); return; }
+      state.videos.push({ id: 'yt_' + Date.now(), ytId, title: title || `Lesson Video #${state.videos.length + 1}`, url });
+      document.getElementById('yt-single-url').value = ''; document.getElementById('yt-single-title').value = '';
+      addXP(10, title); renderYouTubeGrid();
     }
 
     function bulkImportYouTube() {
-      const raw = document.getElementById('yt-bulk-urls').value;
-      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const lines = document.getElementById('yt-bulk-urls').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       let added = 0;
-
       lines.forEach((line, idx) => {
         const ytId = extractYouTubeID(line);
-        if (ytId) {
-          state.videos.push({
-            id: 'yt_' + Date.now() + '_' + idx,
-            ytId,
-            title: `Lesson Video #${state.videos.length + 1}`,
-            url: line
-          });
-          added++;
-        }
+        if (ytId) { state.videos.push({ id: 'yt_' + Date.now() + '_' + idx, ytId, title: `Lesson Video #${state.videos.length + 1}`, url: line }); added++; }
       });
-
-      if (!added) {
-        alert('No valid YouTube links found.');
-        return;
-      }
+      if (!added) { alert('No valid YouTube links found.'); return; }
       document.getElementById('yt-bulk-urls').value = '';
-      addXP(added * 10);
-      renderYouTubeGrid();
-      alert(`Imported ${added} YouTube videos into your library!`);
+      addXP(added * 5); renderYouTubeGrid();
     }
 
     function playYouTube(ytId, title) {
@@ -2126,128 +1883,38 @@
       document.getElementById('yt-now-playing').textContent = 'Playing: ' + title;
       document.getElementById('yt-iframe').src = `https://www.youtube.com/embed/${ytId}?autoplay=1`;
       wrap.style.display = 'block';
-      wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      addXP(15, title);
+      addXP(12, title);
     }
 
-    function closeYTPlayer() {
-      document.getElementById('yt-iframe').src = '';
-      document.getElementById('yt-player-wrap').style.display = 'none';
-    }
-
-    function deleteYouTube(id) {
-      state.videos = state.videos.filter(v => v.id !== id);
-      saveState();
-      renderYouTubeGrid();
-    }
+    function closeYTPlayer() { document.getElementById('yt-iframe').src = ''; document.getElementById('yt-player-wrap').style.display = 'none'; }
+    function deleteYouTube(id) { state.videos = state.videos.filter(v => v.id !== id); saveState(); renderYouTubeGrid(); }
 
     function renderYouTubeGrid() {
       const grid = document.getElementById('yt-videos-grid');
-      if (!state.videos.length) {
-        grid.innerHTML = '<div class="card" style="grid-column:1/-1; text-align:center; color:var(--text-dim);">No YouTube videos saved yet. Paste 1 or 20–30+ YouTube links above!</div>';
-        return;
-      }
-      grid.innerHTML = state.videos.map((v, idx) => `
-        <div class="yt-card">
-          <img class="yt-thumb" src="https://img.youtube.com/vi/${v.ytId}/hqdefault.jpg" alt="${v.title}" onclick="playYouTube('${v.ytId}', '${v.title.replace(/'/g, '')}')" />
-          <div class="yt-body">
-            <div style="font-weight:600; font-size:13.5px;">${idx + 1}. ${v.title}</div>
-            <div style="display:flex; gap:6px;">
-              <button class="btn btn-primary btn-sm" style="flex:1;" onclick="playYouTube('${v.ytId}', '${v.title.replace(/'/g, '')}')">▶ Watch</button>
-              <button class="btn btn-danger btn-sm" onclick="deleteYouTube('${v.id}')">✕</button>
-            </div>
-          </div>
-        </div>
-      `).join('');
+      if (!state.videos.length) { grid.innerHTML = '<div class="card" style="grid-column:1/-1; text-align:center; color:var(--text-dim);">No YouTube videos saved yet.</div>'; return; }
+      grid.innerHTML = state.videos.map((v, idx) => `<div class="yt-card"><img class="yt-thumb" src="https://img.youtube.com/vi/${v.ytId}/hqdefault.jpg" alt="${v.title}" onclick="playYouTube('${v.ytId}', '${v.title.replace(/'/g, '')}')" /><div class="yt-body"><div style="font-weight:600; font-size:13.5px;">${idx + 1}. ${v.title}</div><div style="display:flex; gap:6px;"><button class="btn btn-primary btn-sm" style="flex:1;" onclick="playYouTube('${v.ytId}', '${v.title.replace(/'/g, '')}')">▶ Watch</button><button class="btn btn-danger btn-sm" onclick="deleteYouTube('${v.id}')">✕</button></div></div></div>`).join('');
     }
 
-    /* ================= 7. INSTANT AI ONLINE EXAM GENERATOR ================= */
     function generateInstantAIExam() {
       const lesson = document.getElementById('exam-lesson-name').value.trim();
-      if (!lesson) {
-        alert('Please enter a Subject / Lesson Name first!');
-        return;
-      }
+      if (!lesson) { alert('Please enter a Subject / Lesson Name first!'); return; }
       const count = parseInt(document.getElementById('exam-q-count').value, 10) || 10;
       const diff = document.getElementById('exam-difficulty').value;
-      const instr = document.getElementById('exam-instructions').value.trim() || 'Standard structured & conceptual assessment';
-
-      const lessonWords = lesson.toLowerCase().split(/\s+/).filter(w => w.length > 2);
-      const pdfFacts = [];
-      state.pdfs.forEach(p => {
-        p.text.split(/(?<=[.!?])\s+/).forEach(s => {
-          if (s.length > 35 && s.length < 220 && lessonWords.some(w => s.toLowerCase().includes(w))) {
-            pdfFacts.push({ text: s.trim(), source: p.name });
-          }
-        });
-      });
+      const instr = document.getElementById('exam-instructions').value.trim() || 'Standard self-study assessment';
 
       const questions = [];
+      const templates = [
+        { q: `In "${lesson}" (${diff}), what is the core governing principle?`, opts: [`Systematic relationship between core concepts and outcomes in ${lesson}`, `Random variation without rules`, `Complete independence from conditions`, `Ignoring definitions`], ans: 0 },
+        { q: `When solving a problem on "${lesson}" (${instr}), what comes first?`, opts: [`Identify given facts, definitions, and units for ${lesson}`, `Skip to an unverified guess`, `Ignore constraints`, `Use unrelated formulas`], ans: 0 },
+        { q: `What influences outcomes most in "${lesson}"?`, opts: [`Changes in primary variables and laws of ${lesson}`, `Notebook color`, `External unrelated noise`, `Arbitrary symbol changes`], ans: 0 },
+        { q: `In a ${diff} test on "${lesson}", how is accuracy checked?`, opts: [`Verifying units, laws, and observations of ${lesson}`, `Assuming zero error`, `Omitting controls`, `Guessing`] , ans: 0 }
+      ];
+
       for (let i = 0; i < count; i++) {
-        if (pdfFacts[i]) {
-          const fact = pdfFacts[i].text;
-          questions.push({
-            q: `Q${i + 1}. [From ${pdfFacts[i].source}] Which statement accurately reflects "${lesson}"?`,
-            options: [
-              fact,
-              `The opposite behavior occurs independently of ${lesson} conditions.`,
-              `${lesson} has no measurable effect under ${diff} parameters.`,
-              `None of the principles in ${pdfFacts[i].source} apply to ${lesson}.`
-            ],
-            answer: 0
-          });
-        } else {
-          const templates = [
-            {
-              q: `In the study of "${lesson}" (${diff}), what is the primary governing principle?`,
-              options: [
-                `Systematic relationship between core variables and observable outcomes in ${lesson}`,
-                `Random variation without conservation or structural rules`,
-                `Complete independence from external physical or logical conditions`,
-                `Elimination of all foundational definitions in ${lesson}`
-              ],
-              answer: 0
-            },
-            {
-              q: `When solving an exam problem on "${lesson}" (${instr}), which step comes first?`,
-              options: [
-                `Identify given quantities, definitions, and standard units for ${lesson}`,
-                `Skip directly to an unverified final estimate without showing laws`,
-                `Ignore boundary conditions and constraints of ${lesson}`,
-                `Substitute unrelated constants from a different chapter`
-              ],
-              answer: 0
-            },
-            {
-              q: `Which factor directly influences the rate or magnitude of outcomes in "${lesson}"?`,
-              options: [
-                `Changes in primary state parameters and governing laws of ${lesson}`,
-                `The color of the notebook used to record ${lesson}`,
-                `Unrelated external noise outside the system boundary`,
-                `Arbitrary relabeling of standard symbols`
-              ],
-              answer: 0
-            },
-            {
-              q: `In a ${diff} evaluation of "${lesson}", how is accuracy verified?`,
-              options: [
-                `By cross-checking units, governing laws, and observations of ${lesson}`,
-                `By assuming zero error without checking calculations`,
-                `By omitting control variables during analysis`,
-                `By relying solely on guesswork`
-              ],
-              answer: 0
-            }
-          ];
-          const tpl = templates[i % templates.length];
-          const correctText = tpl.options[tpl.answer];
-          const shuffled = [...tpl.options].sort(() => Math.random() - 0.5);
-          questions.push({
-            q: `Q${i + 1}. ${tpl.q}`,
-            options: shuffled,
-            answer: shuffled.indexOf(correctText)
-          });
-        }
+        const tpl = templates[i % templates.length];
+        const correctText = tpl.opts[tpl.ans];
+        const shuffled = [...tpl.opts].sort(() => Math.random() - 0.5);
+        questions.push({ q: `Q${i + 1}. ${tpl.q}`, options: shuffled, answer: shuffled.indexOf(correctText) });
       }
 
       activeExam = { lesson, diff, instr, questions, userAnswers: {} };
@@ -2257,60 +1924,31 @@
 
     function startExamTimer(seconds) {
       clearInterval(examTimerInterval);
-      const pill = document.getElementById('exam-timer-pill');
-      pill.style.display = 'inline-block';
-      let rem = seconds;
+      const pill = document.getElementById('exam-timer-pill'); pill.style.display = 'inline-block'; let rem = seconds;
       examTimerInterval = setInterval(() => {
-        rem--;
-        if (rem <= 0) { clearInterval(examTimerInterval); submitOnlineExam(); return; }
-        const m = String(Math.floor(rem / 60)).padStart(2, '0');
-        const s = String(rem % 60).padStart(2, '0');
-        pill.textContent = `⏱️ ${m}:${s}`;
+        rem--; if (rem <= 0) { clearInterval(examTimerInterval); submitOnlineExam(); return; }
+        pill.textContent = `⏱️ ${String(Math.floor(rem / 60)).padStart(2, '0')}:${String(rem % 60).padStart(2, '0')}`;
       }, 1000);
     }
 
     function renderActiveExam() {
       const arena = document.getElementById('exam-arena');
       if (!activeExam) return;
-      arena.innerHTML = `
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h3 class="card-title">Exam: ${activeExam.lesson} (${activeExam.diff})</h3>
-              <div style="font-size:12px; color:var(--text-muted);">Instructions: ${activeExam.instr}</div>
-            </div>
-            <span class="badge">${activeExam.questions.length} Questions</span>
-          </div>
-          ${activeExam.questions.map((item, qIdx) => `
-            <div class="exam-q-card">
-              <div style="font-weight:600; margin-bottom:8px;">${item.q}</div>
-              ${item.options.map((opt, oIdx) => `
-                <label class="opt-label" id="opt-${qIdx}-${oIdx}">
-                  <input type="radio" name="q_${qIdx}" value="${oIdx}" onchange="activeExam.userAnswers[${qIdx}] = ${oIdx}" />
-                  <span>${opt}</span>
-                </label>
-              `).join('')}
-            </div>
-          `).join('')}
-          <button class="btn btn-success w-full" onclick="submitOnlineExam()">Submit &amp; Grade Exam</button>
-          <div id="exam-result-box" style="margin-top:16px;"></div>
-        </div>
-      `;
+      arena.innerHTML = `<div class="card"><div class="card-header"><div><h3 class="card-title">Exam: ${activeExam.lesson} (${activeExam.diff})</h3><div style="font-size:12px; color:var(--text-muted);">Instructions: ${activeExam.instr}</div></div><span class="badge">${activeExam.questions.length} Questions</span></div>
+        ${activeExam.questions.map((item, qIdx) => `<div class="exam-q-card"><div style="font-weight:600; margin-bottom:8px;">${item.q}</div>${item.options.map((opt, oIdx) => `<label class="opt-label" id="opt-${qIdx}-${oIdx}"><input type="radio" name="q_${qIdx}" value="${oIdx}" onchange="activeExam.userAnswers[${qIdx}] = ${oIdx}" /><span>${opt}</span></label>`).join('')}</div>`).join('')}
+        <button class="btn btn-success w-full" onclick="submitOnlineExam()">Submit &amp; Grade Exam</button><div id="exam-result-box" style="margin-top:16px;"></div></div>`;
     }
 
     function submitOnlineExam() {
       if (!activeExam) return;
       clearInterval(examTimerInterval);
       let correct = 0;
-
       activeExam.questions.forEach((item, qIdx) => {
         const chosen = activeExam.userAnswers[qIdx];
         const rightEl = document.getElementById(`opt-${qIdx}-${item.answer}`);
         if (rightEl) rightEl.classList.add('correct');
-
-        if (chosen === item.answer) {
-          correct++;
-        } else if (chosen !== undefined) {
+        if (chosen === item.answer) correct++;
+        else if (chosen !== undefined) {
           const wrongEl = document.getElementById(`opt-${qIdx}-${chosen}`);
           if (wrongEl) wrongEl.classList.add('wrong');
         }
@@ -2318,62 +1956,27 @@
 
       const pct = Math.round((correct / activeExam.questions.length) * 100);
       state.examsCompleted++;
+      let targetSubj = state.subjects.find(s => activeExam.lesson.toLowerCase().includes(s.name.toLowerCase()) || s.name.toLowerCase().includes(activeExam.lesson.toLowerCase())) || state.subjects[0];
+      if (targetSubj) { targetSubj.examScores = targetSubj.examScores || []; targetSubj.examScores.push(pct); }
+      addXP(pct >= 50 ? 40 : 15, activeExam.lesson);
 
-      // Record exam score into matching Subject (or create/update primary subject)
-      let targetSubj = state.subjects.find(s =>
-        activeExam.lesson.toLowerCase().includes(s.name.toLowerCase()) ||
-        s.name.toLowerCase().includes(activeExam.lesson.toLowerCase())
-      );
-      if (!targetSubj && state.subjects.length) targetSubj = state.subjects[0];
-      if (targetSubj) {
-        targetSubj.examScores = targetSubj.examScores || [];
-        targetSubj.examScores.push(pct);
-      }
-
-      addXP(pct >= 50 ? 60 : 25, activeExam.lesson);
-
-      document.getElementById('exam-result-box').innerHTML = `
-        <div style="padding:16px; border-radius:12px; background:rgba(16,185,129,0.12); border:1px solid var(--success);">
-          <h4 style="font-size:17px;">Exam Result: ${correct} / ${activeExam.questions.length} (${pct}%)</h4>
-          <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">
-            Your score has been recorded into your Student Profile &amp; Subject Marks!
-          </p>
-        </div>
-      `;
+      document.getElementById('exam-result-box').innerHTML = `<div style="padding:16px; border-radius:12px; background:rgba(16,185,129,0.12); border:1px solid var(--success);"><h4 style="font-size:17px;">Exam Result: ${correct} / ${activeExam.questions.length} (${pct}%)</h4><p style="font-size:13px; color:var(--text-muted); margin-top:4px;">Recorded into your Student Profile &amp; Subject Marks!</p></div>`;
     }
 
-    /* ================= 8. CUSTOM FAVICON & FUTURE HTML UPDATE LOADER ================= */
     function updateCustomFavicon(event) {
-      const file = event.target.files[0];
-      if (!file) return;
+      const file = event.target.files[0]; if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        state.customFavicon = reader.result;
-        document.getElementById('dynamic-favicon').href = reader.result;
-        saveState();
-        alert('Browser tab icon updated!');
-      };
+      reader.onload = () => { state.customFavicon = reader.result; document.getElementById('dynamic-favicon').href = reader.result; saveState(); };
       reader.readAsDataURL(file);
     }
 
-    function resetDefaultFavicon() {
-      state.customFavicon = null;
-      document.getElementById('dynamic-favicon').href = DEFAULT_FAVICON;
-      saveState();
-    }
+    function resetDefaultFavicon() { state.customFavicon = null; document.getElementById('dynamic-favicon').href = DEFAULT_FAVICON; saveState(); }
 
     function applyFutureHTMLUpdate() {
-      const fileInput = document.getElementById('future-html-file');
-      const file = fileInput.files[0];
-      if (!file) {
-        alert('Please select a future .html update file first.');
-        return;
-      }
+      const file = document.getElementById('future-html-file').files[0];
+      if (!file) { alert('Please select a future .html update file first.'); return; }
       const reader = new FileReader();
-      reader.onload = () => {
-        localStorage.setItem(PATCH_KEY, reader.result);
-        location.reload();
-      };
+      reader.onload = () => { localStorage.setItem(PATCH_KEY, reader.result); location.reload(); };
       reader.readAsText(file);
     }
 
@@ -2389,25 +1992,18 @@
       });
     }
 
-    function clearHTMLPatch() {
-      localStorage.removeItem(PATCH_KEY);
-      location.reload();
-    }
+    function clearHTMLPatch() { localStorage.removeItem(PATCH_KEY); location.reload(); }
 
     function factoryResetApp() {
       if (confirm('Reset all student data, marks, PDFs, and videos?')) {
-        localStorage.removeItem(STORAGE_KEY);
-        localStorage.removeItem(PATCH_KEY);
-        location.reload();
+        localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(PATCH_KEY); location.reload();
       }
     }
 
-    /* ================= BOOT ================= */
     loadState();
+    applyTheme();
     applyLanguage();
-    if (state.user && state.user.verified) {
-      enterLMS();
-    }
+    if (state.user && state.user.verified) enterLMS();
   </script>
 </body>
 </html>
